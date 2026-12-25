@@ -1,17 +1,22 @@
-; Term (.term and .tree) code folding regions
+; Fate (.fate) code folding regions
 
 [
   (deck_declaration)
   (form_declaration)
+  (mold_declaration)
   (task_declaration)
+  (lace_declaration)
   (view_declaration)
   (look_declaration)
   (face_declaration)
+  (tone_declaration)
+  (flow_declaration)
   (rule_declaration)
   (fact_declaration)
   (test_declaration)
   (hook_declaration)
   (dock_declaration)
+  (work_declaration)
   (mask_declaration)
   (suit_declaration)
   (band_declaration)
@@ -25,9 +30,12 @@
   (bear_statement)
   (fork_statement)
   (hold_statement)
+  (show_statement)
   (miss_statement)
   (walk_statement)
   (sift_statement)
+  (risk_statement)
+  (tool_statement)
   (case_clause)
   (grammar_literal)
 ] @fold

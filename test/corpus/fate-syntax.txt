@@ -1,0 +1,317 @@
+==================
+Lace text and binary serialization DSL
+==================
+
+lace render-header
+  take title, like text
+  take items, like list, like text
+  '<h1>{title}</h1>'
+  line
+  walk items
+    take item
+    indent
+      '<li>{item}</li>'
+    line
+
+lace write-packet
+  mark bytes
+  take version, like number
+  take payload, like bytes
+  u8 0x1f
+  u16-le version
+  lace write-payload(payload)
+  bytes payload
+
+---
+
+(source_file
+  (lace_declaration
+    name: (identifier)
+    body: (block
+      (take_clause
+        name: (identifier)
+        (like_clause
+          type: (identifier)))
+      (take_clause
+        name: (identifier)
+        (like_clause
+          type: (identifier))
+        (like_clause
+          type: (identifier)))
+      (statement
+        head: (text_literal
+          (text_content)
+          (interpolation
+            (inline_expression
+              (identifier)))
+          (text_content)))
+      (statement
+        head: (identifier))
+      (walk_statement
+        (identifier)
+        body: (block
+          (take_clause
+            name: (identifier))
+          (statement
+            head: (identifier)
+            body: (block
+              (statement
+                head: (text_literal
+                  (text_content)
+                  (interpolation
+                    (inline_expression
+                      (identifier)))
+                  (text_content)))))
+          (statement
+            head: (identifier))))))
+  (lace_declaration
+    name: (identifier)
+    body: (block
+      (mark_clause
+        (identifier))
+      (take_clause
+        name: (identifier)
+        (like_clause
+          type: (identifier)))
+      (take_clause
+        name: (identifier)
+        (like_clause
+          type: (identifier)))
+      (statement
+        head: (identifier)
+        (number_literal))
+      (statement
+        head: (identifier)
+        (identifier))
+      (lace_declaration
+        name: (call_expression
+          function: (identifier)
+          arguments: (argument_list
+            (identifier))))
+      (statement
+        head: (identifier)
+        (identifier)))))
+
+==================
+Mine and mint bidirectional grammar mill with predicate test
+==================
+
+mine packet-header
+  take magic, like u16-le
+  test is-equal(magic, 0x1f8b)
+  take flags, like u8
+  test flags.has-extra
+  back make packet-header
+    bind magic, magic
+    bind flags, flags
+
+mint packet-header
+  take header, like packet-header
+  back header.magic
+
+---
+
+(source_file
+  (mine_declaration
+    name: (identifier)
+    body: (block
+      (take_clause
+        name: (identifier)
+        (like_clause
+          type: (identifier)))
+      (test_declaration
+        name: (call_expression
+          function: (identifier)
+          arguments: (argument_list
+            (identifier)
+            (number_literal))))
+      (take_clause
+        name: (identifier)
+        (like_clause
+          type: (identifier)))
+      (test_declaration
+        name: (member_expression
+          object: (identifier)
+          property: (identifier)))
+      (back_statement
+        (identifier)
+        (identifier)
+        body: (block
+          (bind_clause
+            name: (identifier)
+            value: (inline_expression
+              (identifier)))
+          (bind_clause
+            name: (identifier)
+            value: (inline_expression
+              (identifier)))))))
+  (mint_declaration
+    name: (identifier)
+    body: (block
+      (take_clause
+        name: (identifier)
+        (like_clause
+          type: (identifier)))
+      (back_statement
+        (member_expression
+          object: (identifier)
+          property: (identifier))))))
+
+==================
+Generic hash, loan, need, and mark modifiers
+==================
+
+form registry
+  mark private
+  link items, like hash
+    like text
+    like number
+
+task read-entry
+  mark pure
+  take table, like registry
+    loan true
+  take key, like text
+    need true
+  like maybe, like number
+  back table.items.get(key)
+
+---
+
+(source_file
+  (form_declaration
+    name: (identifier)
+    body: (block
+      (mark_clause
+        (identifier))
+      (link_clause
+        name: (identifier)
+        (like_clause
+          type: (identifier))
+        body: (block
+          (like_clause
+            type: (identifier))
+          (like_clause
+            type: (identifier))))))
+  (task_declaration
+    name: (identifier)
+    body: (block
+      (mark_clause
+        (identifier))
+      (take_clause
+        name: (identifier)
+        (like_clause
+          type: (identifier))
+        body: (block
+          (loan_clause
+            (boolean_literal))))
+      (take_clause
+        name: (identifier)
+        (like_clause
+          type: (identifier))
+        body: (block
+          (need_clause
+            (boolean_literal))))
+      (like_clause
+        type: (identifier)
+        (like_clause
+          type: (identifier)))
+      (back_statement
+        (call_expression
+          function: (member_expression
+            object: (member_expression
+              object: (identifier)
+              property: (identifier))
+            property: (identifier))
+          arguments: (argument_list
+            (identifier)))))))
+
+==================
+Angle brackets, double-brace interpolation, and regex quantifiers in strings
+==================
+
+firm markup, '<div <span class="x">ok</span>>'
+firm raw-braces, '{{name}} index {{0}}'
+firm regex-text, '[0-9]{8}'
+
+---
+
+(source_file
+  (firm_statement
+    name: (identifier)
+    value: (inline_expression
+      (text_literal
+        (text_content))))
+  (firm_statement
+    name: (identifier)
+    value: (inline_expression
+      (text_literal
+        (interpolation
+          (inline_expression
+            (identifier)))
+        (text_content)
+        (interpolation
+          (inline_expression
+            (number_literal))))))
+  (firm_statement
+    name: (identifier)
+    value: (inline_expression
+      (text_literal
+        (text_content)
+        (text_content)
+        (text_content)))))
+
+==================
+Subprocess tool command and walk case loop
+==================
+
+task run-check
+  mark async
+  flex retries, 0
+  walk case is-below(retries, 3)
+    save retries, add(retries, 1)
+  tool
+    command
+      cargo test --quiet
+    hook halt
+      halt 'failed'
+
+---
+
+(source_file
+  (task_declaration
+    name: (identifier)
+    body: (block
+      (mark_clause
+        (identifier))
+      (flex_statement
+        name: (identifier)
+        value: (inline_expression
+          (number_literal)))
+      (walk_statement
+        (identifier)
+        (call_expression
+          function: (identifier)
+          arguments: (argument_list
+            (identifier)
+            (number_literal)))
+        body: (block
+          (save_statement
+            target: (identifier)
+            value: (inline_expression
+              (call_expression
+                function: (identifier)
+                arguments: (argument_list
+                  (identifier)
+                  (number_literal)))))))
+      (tool_statement
+        body: (block
+          (grammar_literal
+            name: (identifier)
+            body: (grammar_body))
+          (hook_declaration
+            name: (identifier)
+            body: (block
+              (halt_statement
+                (text_literal
+                  (text_content))))))))))

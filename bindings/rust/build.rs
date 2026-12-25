@@ -7,6 +7,14 @@ fn main() {
     #[cfg(target_env = "msvc")]
     c_config.flag("-utf-8");
 
+    if cfg!(target_os = "macos")
+        && std::env::var("CARGO_CFG_TARGET_OS").as_deref() == Ok("macos")
+        && std::env::var_os("AR").is_none()
+        && std::path::Path::new("/usr/bin/ar").exists()
+    {
+        c_config.archiver("/usr/bin/ar");
+    }
+
     let parser_path = src_dir.join("parser.c");
     c_config.file(&parser_path);
     println!("cargo:rerun-if-changed={}", parser_path.to_str().unwrap());
@@ -17,5 +25,5 @@ fn main() {
         println!("cargo:rerun-if-changed={}", scanner_path.to_str().unwrap());
     }
 
-    c_config.compile("tree-sitter-term");
+    c_config.compile("tree-sitter-fate");
 }

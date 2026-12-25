@@ -2,26 +2,26 @@
 Balanced-paren text, math, query, pattern, glob, and schedule literals
 ==================
 
-save a, text(Hello Wo(r)ld)
-save b, text(Hello {name} (level {n}))
-save empty, text()
-save m, math(sum_(i=1)^n i^2)
-save q, query(select * from users where id = {{user-id}})
-save p, pattern([0-9]{2,4})
-save g, glob(**/*.(ts|js))
-save s, schedule(0 9 * * 1-5)
+firm a, text(Hello Wo(r)ld)
+firm b, text(Hello {name} (level {n}))
+firm empty, text()
+firm m, math(sum_(i=1)^n i^2)
+firm q, query(select * from users where id = {{user-id}})
+firm p, pattern([0-9]{2,4})
+firm g, glob(**/*.(ts|js))
+firm s, schedule(0 9 * * 1-5)
 
 ---
 
 (source_file
-  (save_statement
-    target: (identifier)
+  (firm_statement
+    name: (identifier)
     value: (inline_expression
       (grammar_literal
         name: (identifier)
         body: (grammar_body))))
-  (save_statement
-    target: (identifier)
+  (firm_statement
+    name: (identifier)
     value: (inline_expression
       (grammar_literal
         name: (identifier)
@@ -32,19 +32,19 @@ save s, schedule(0 9 * * 1-5)
           (interpolation
             (inline_expression
               (identifier)))))))
-  (save_statement
-    target: (identifier)
+  (firm_statement
+    name: (identifier)
     value: (inline_expression
       (grammar_literal
         name: (identifier))))
-  (save_statement
-    target: (identifier)
+  (firm_statement
+    name: (identifier)
     value: (inline_expression
       (grammar_literal
         name: (identifier)
         body: (grammar_body))))
-  (save_statement
-    target: (identifier)
+  (firm_statement
+    name: (identifier)
     value: (inline_expression
       (grammar_literal
         name: (identifier)
@@ -52,69 +52,82 @@ save s, schedule(0 9 * * 1-5)
           (interpolation
             (inline_expression
               (identifier)))))))
-  (save_statement
-    target: (identifier)
+  (firm_statement
+    name: (identifier)
     value: (inline_expression
       (grammar_literal
         name: (identifier)
         body: (grammar_body))))
-  (save_statement
-    target: (identifier)
+  (firm_statement
+    name: (identifier)
     value: (inline_expression
       (grammar_literal
         name: (identifier)
         body: (grammar_body))))
-  (save_statement
-    target: (identifier)
+  (firm_statement
+    name: (identifier)
     value: (inline_expression
       (grammar_literal
         name: (identifier)
         body: (grammar_body)))))
 
 ==================
-Math shorthand literals with and without interpolation
+Math shorthand and inline math line scopes
 ==================
 
-save sq, $x^2$
-save area, $A = pi {radius}^2$
+firm sq, $x^2$
+firm area, $A = pi {radius}^2$
+hold math balance >= 0
+math a + b = b + a
+role math, n * (n + 1) / 2
 
 ---
 
 (source_file
-  (save_statement
-    target: (identifier)
+  (firm_statement
+    name: (identifier)
     value: (inline_expression
       (math_literal
         body: (grammar_body))))
-  (save_statement
-    target: (identifier)
+  (firm_statement
+    name: (identifier)
     value: (inline_expression
       (math_literal
         body: (grammar_body
           (interpolation
             (inline_expression
-              (identifier))))))))
+              (identifier)))))))
+  (hold_statement
+    (grammar_literal
+      name: (identifier)
+      body: (grammar_body)))
+  (grammar_literal
+    name: (identifier)
+    body: (grammar_body))
+  (grammar_literal
+    name: (identifier)
+    body: (grammar_body)))
 
 ==================
 Inline text line scopes and role text line form
 ==================
 
-save x, text Hello World
-save msg, text Hello {name}, welcome to <project>
-save note-box
+firm x, text Hello World
+firm msg, text Hello {name}, welcome to <project>
+firm note-box
   role text, Hello inline
 
 ---
 
 (source_file
-  (save_statement
-    target: (identifier)
+  (firm_statement
+    name: (identifier)
     value: (inline_expression
       (grammar_literal
         name: (identifier)
         body: (grammar_body))))
-  (save_statement
-    target: (identifier)
+  (firm_statement
+    name: (identifier)
     value: (inline_expression
       (grammar_literal
         name: (identifier)
@@ -122,8 +135,8 @@ save note-box
           (interpolation
             (inline_expression
               (identifier)))))))
-  (save_statement
-    target: (identifier)
+  (firm_statement
+    name: (identifier)
     body: (block
       (grammar_literal
         name: (identifier)
@@ -133,46 +146,30 @@ save note-box
 Verbatim host language role blocks and role manifest disambiguation
 ==================
 
-bind parse-pin
-  take text, like text
-  like dynamic
-  case node
-    role typescript
-      JSON.parse($text)
-  case rust
-    role rust
-      fn parse(s: &str) -> Value {
-        serde_json::from_str(s).unwrap()
-      }
+dock native-bridge
+  role typescript
+    JSON.parse(input)
+  role rust
+    fn parse(s: &str) -> Value {
+      serde_json::from_str(s).unwrap()
+    }
 
 role code
-  take 'code/**/*.term'
-    miss 'code/**/(gen|tmp)/**/*.term'
+  take 'code/**/*.fate'
+    miss 'code/**/(gen|tmp)/**/*.fate'
 
 ---
 
 (source_file
-  (bind_clause
-    name: (identifier)
+  (dock_declaration
+    path: (identifier)
     body: (block
-      (take_clause
+      (grammar_literal
         name: (identifier)
-        (like_clause
-          type: (identifier)))
-      (like_clause
-        type: (identifier))
-      (case_clause
+        body: (grammar_body))
+      (grammar_literal
         name: (identifier)
-        body: (block
-          (grammar_literal
-            name: (identifier)
-            body: (grammar_body))))
-      (case_clause
-        name: (identifier)
-        body: (block
-          (grammar_literal
-            name: (identifier)
-            body: (grammar_body))))))
+        body: (grammar_body))))
   (statement
     head: (identifier)
     (identifier)
@@ -186,90 +183,130 @@ role code
               (text_content))))))))
 
 ==================
-Domain role blocks (math, query, sql, markdown, python, json, html, css, shell)
+Domain role blocks (query, sql, markdown, python, math, json, shell, fate, lean, wgsl, command)
 ==================
 
-save sql-block
+firm sql-block
   role query
     select id, name
     from users
 
-save raw-sql
+firm raw-sql
   role sql
     select count(*) from events
 
-save doc-block
+firm doc-block
   role markdown
     # Heading
     Plain paragraph with `code`.
 
-save py-block
+firm py-block
   role python
     def double(n: int) -> int:
         return n * 2
 
-save eq-block
+firm eq-block
   role math
     integral_0^1 x^2 dif x
 
-save cfg
+firm cfg
   role json
     {"port": 8080}
 
-save script
+firm script
   role shell
     # comment inside shell block
     echo "ok"
 
-save inline-code, role code((x) => { return x + 1 })
+firm sample-fate
+  role fate
+    task add
+      back 1
+
+firm sample-lean
+  role lean
+    theorem zero_add (n : Nat) : 0 + n = n := Nat.zero_add n
+
+firm sample-shader
+  role wgsl
+    @fragment fn main() -> @location(0) vec4<f32> { return vec4(1.0); }
+
+tool
+  command
+    git status --short
+
+firm inline-code, role code((x) => { return x + 1 })
 
 ---
 
 (source_file
-  (save_statement
-    target: (identifier)
+  (firm_statement
+    name: (identifier)
     body: (block
       (grammar_literal
         name: (identifier)
         body: (grammar_body))))
-  (save_statement
-    target: (identifier)
+  (firm_statement
+    name: (identifier)
     body: (block
       (grammar_literal
         name: (identifier)
         body: (grammar_body))))
-  (save_statement
-    target: (identifier)
+  (firm_statement
+    name: (identifier)
     body: (block
       (grammar_literal
         name: (identifier)
         body: (grammar_body))))
-  (save_statement
-    target: (identifier)
+  (firm_statement
+    name: (identifier)
     body: (block
       (grammar_literal
         name: (identifier)
         body: (grammar_body))))
-  (save_statement
-    target: (identifier)
+  (firm_statement
+    name: (identifier)
     body: (block
       (grammar_literal
         name: (identifier)
         body: (grammar_body))))
-  (save_statement
-    target: (identifier)
+  (firm_statement
+    name: (identifier)
     body: (block
       (grammar_literal
         name: (identifier)
         body: (grammar_body))))
-  (save_statement
-    target: (identifier)
+  (firm_statement
+    name: (identifier)
     body: (block
       (grammar_literal
         name: (identifier)
         body: (grammar_body))))
-  (save_statement
-    target: (identifier)
+  (firm_statement
+    name: (identifier)
+    body: (block
+      (grammar_literal
+        name: (identifier)
+        body: (grammar_body))))
+  (firm_statement
+    name: (identifier)
+    body: (block
+      (grammar_literal
+        name: (identifier)
+        body: (grammar_body))))
+  (firm_statement
+    name: (identifier)
+    body: (block
+      (grammar_literal
+        name: (identifier)
+        body: (grammar_body))))
+  (tool_statement
+    body: (block
+      (grammar_literal
+        name: (identifier)
+        body: (grammar_body))))
+  (firm_statement
+    name: (identifier)
     value: (inline_expression
       (grammar_literal
         name: (identifier)
@@ -279,9 +316,9 @@ save inline-code, role code((x) => { return x + 1 })
 Paren escapes, nested calls in interpolation, and nested role code blocks
 ==================
 
-save esc-paren, text(smiley :\))
-save nested-call, text(sep: {join(xs, ')')})
-save nested-gram, text(outer {text(inner)})
+firm esc-paren, text(smiley :\))
+firm nested-call, text(sep: {join(xs, ')')})
+firm nested-gram, text(outer {text(inner)})
 take label, like text # trailing comment stays a comment
 bind host-fn
   case node
@@ -291,15 +328,15 @@ bind host-fn
 ---
 
 (source_file
-  (save_statement
-    target: (identifier)
+  (firm_statement
+    name: (identifier)
     value: (inline_expression
       (grammar_literal
         name: (identifier)
         body: (grammar_body
           (escape_sequence)))))
-  (save_statement
-    target: (identifier)
+  (firm_statement
+    name: (identifier)
     value: (inline_expression
       (grammar_literal
         name: (identifier)
@@ -312,8 +349,8 @@ bind host-fn
                   (identifier)
                   (text_literal
                     (text_content))))))))))
-  (save_statement
-    target: (identifier)
+  (firm_statement
+    name: (identifier)
     value: (inline_expression
       (grammar_literal
         name: (identifier)
@@ -342,34 +379,34 @@ bind host-fn
 Unescaped math sets versus single-variable interpolation
 ==================
 
-save pair, math({foo,bar})
-save builder, ${x | x in RR}$
-save single, math(\{x})
-save interp, math(pi {radius}^2)
+firm pair, math({foo,bar})
+firm builder, ${x | x in RR}$
+firm single, math(\{x})
+firm interp, math(pi {radius}^2)
 
 ---
 
 (source_file
-  (save_statement
-    target: (identifier)
+  (firm_statement
+    name: (identifier)
     value: (inline_expression
       (grammar_literal
         name: (identifier)
         body: (grammar_body))))
-  (save_statement
-    target: (identifier)
+  (firm_statement
+    name: (identifier)
     value: (inline_expression
       (math_literal
         body: (grammar_body))))
-  (save_statement
-    target: (identifier)
+  (firm_statement
+    name: (identifier)
     value: (inline_expression
       (grammar_literal
         name: (identifier)
         body: (grammar_body
           (escape_sequence)))))
-  (save_statement
-    target: (identifier)
+  (firm_statement
+    name: (identifier)
     value: (inline_expression
       (grammar_literal
         name: (identifier)

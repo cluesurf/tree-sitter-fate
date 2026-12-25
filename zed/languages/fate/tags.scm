@@ -1,4 +1,4 @@
-; Term (.term and .tree) symbol tags for code navigation
+; Fate (.fate) symbol tags for code navigation
 
 ; ---- Definitions ----
 
@@ -11,10 +11,16 @@
 (form_declaration
   name: (identifier) @name) @definition.class
 
+(mold_declaration
+  name: (identifier) @name) @definition.class
+
 (face_declaration
   name: (identifier) @name) @definition.class
 
 (look_declaration
+  name: (identifier) @name) @definition.class
+
+(tone_declaration
   name: (identifier) @name) @definition.class
 
 (band_declaration
@@ -26,7 +32,16 @@
 (task_declaration
   name: (identifier) @name) @definition.function
 
+(lace_declaration
+  name: (identifier) @name) @definition.function
+
 (view_declaration
+  name: (identifier) @name) @definition.function
+
+(flow_declaration
+  name: (identifier) @name) @definition.function
+
+(work_declaration
   name: (identifier) @name) @definition.function
 
 (rule_declaration
@@ -46,6 +61,9 @@
 
 (tree_declaration
   name: (identifier) @name) @definition.macro
+
+(firm_statement
+  name: (identifier) @name) @definition.constant
 
 (host_statement
   name: (identifier) @name) @definition.constant

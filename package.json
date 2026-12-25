@@ -1,35 +1,27 @@
 {
-  "name": "@cluesurf/tree-sitter-term",
+  "name": "tree-sitter-fate",
   "version": "0.1.0",
-  "description": "Tree-sitter grammar for the Term (.term and .tree) programming language",
+  "description": "Tree-sitter grammar for the Fate (.fate) programming language",
   "keywords": [
     "tree-sitter",
     "parser",
-    "term",
-    "tree",
+    "fate",
     "syntax",
     "grammar"
   ],
-  "homepage": "https://term.surf",
+  "homepage": "https://fate.surf",
   "repository": {
     "type": "git",
-    "url": "https://github.com/cluesurf/tree-sitter-term.git"
-  },
-  "bugs": {
-    "url": "https://github.com/cluesurf/tree-sitter-term/issues"
+    "url": "https://github.com/cluesurf/tree-sitter-fate.git"
   },
   "license": "Apache-2.0",
   "author": {
     "name": "ClueSurf",
-    "email": "desk@term.surf",
-    "url": "https://term.surf"
+    "url": "https://fate.surf"
   },
   "files": [
-    "LICENSE",
-    "README.md",
     "grammar.js",
     "tree-sitter.json",
-    "bindings/",
     "queries/",
     "src/parser.c",
     "src/scanner.c",
@@ -43,12 +35,11 @@
   },
   "tree-sitter": [
     {
-      "scope": "source.term",
+      "scope": "source.fate",
       "file-types": [
-        "term",
-        "tree"
+        "fate"
       ],
-      "injection-regex": "^(term|tree)$",
+      "injection-regex": "^fate$",
       "highlights": "queries/highlights.scm",
       "indents": "queries/indents.scm",
       "locals": "queries/locals.scm",

@@ -1,6 +1,6 @@
-name = "Term"
-grammar = "term"
-path_suffixes = ["term", "tree"]
+name = "Fate"
+grammar = "fate"
+path_suffixes = ["fate"]
 line_comments = ["# "]
 tab_size = 2
 hard_tabs = false

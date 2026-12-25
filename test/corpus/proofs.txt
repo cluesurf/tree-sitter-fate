@@ -1,16 +1,16 @@
 ==================
-Preconditions and postconditions on task
+Preconditions, postconditions, and termination measure on task
 ==================
 
 task wrap-coord
-  take coord, like number
-  take limit, like number
+  take coord, like natural
+  take limit, like natural
+  like natural
 
-  have is-above limit, 0
-  like number
+  lead is-above(limit, 0)
+  land is-below(back, limit)
+  fall coord
 
-  must is-minimum back, 0
-  must is-below back, limit
   back modulo(coord, limit)
 
 ---
@@ -27,23 +27,22 @@ task wrap-coord
         name: (identifier)
         (like_clause
           type: (identifier)))
-      (have_clause
-        (identifier)
-        (identifier)
-        (inline_expression
-          (number_literal)))
       (like_clause
         type: (identifier))
-      (must_clause
-        (identifier)
-        (identifier)
-        (inline_expression
-          (number_literal)))
-      (must_clause
-        (identifier)
-        (identifier)
-        (inline_expression
-          (identifier)))
+      (lead_clause
+        (call_expression
+          function: (identifier)
+          arguments: (argument_list
+            (identifier)
+            (number_literal))))
+      (land_clause
+        (call_expression
+          function: (identifier)
+          arguments: (argument_list
+            (identifier)
+            (identifier))))
+      (fall_clause
+        (identifier))
       (back_statement
         (call_expression
           function: (identifier)
@@ -101,23 +100,30 @@ form equal
                 (identifier)))))))))
 
 ==================
-Rule, fact, hold lemma, and test with want assertions
+Rule with seat, math, show tactics, fact, and want tests
 ==================
 
-rule non-negative-index
-  take x, like number
-  have is-minimum x, 0
-  hold step, is-minimum x, 0
-    calm
-  must is-minimum x, 0
+rule add-comm
+  mark simplify
+  seat a, like natural
+  seat b, like natural
+  math add(a, b) = add(b, a)
+  show
+    walk a
+      case zero
+        simplify
+      case next
+        rewrite add-right-next
+        simplify
 
 fact zero-is-even
-  must is-equal modulo(0, 2), 0
+  must is-equal(modulo(0, 2), 0)
 
 test 'blinker oscillates with period 2'
-  host initial, seed-blinker(9, 9)
-  want hold, is-equal(initial.generation, 0)
+  firm initial, seed-blinker(9, 9)
+  want is-equal(initial.generation, 0)
   want miss, worlds-equal(initial, next)
+  want snapshot, render-world(initial)
 
 ---
 
@@ -125,47 +131,55 @@ test 'blinker oscillates with period 2'
   (rule_declaration
     name: (identifier)
     body: (block
-      (take_clause
+      (mark_clause
+        (identifier))
+      (seat_clause
         name: (identifier)
         (like_clause
           type: (identifier)))
-      (have_clause
-        (identifier)
-        (identifier)
-        (inline_expression
-          (number_literal)))
-      (hold_statement
-        (identifier)
-        (inline_clause
-          head: (identifier)
-          (identifier))
-        (inline_expression
-          (number_literal))
+      (seat_clause
+        name: (identifier)
+        (like_clause
+          type: (identifier)))
+      (grammar_literal
+        name: (identifier)
+        body: (grammar_body))
+      (show_statement
         body: (block
-          (statement
-            head: (identifier))))
-      (must_clause
-        (identifier)
-        (identifier)
-        (inline_expression
-          (number_literal)))))
+          (walk_statement
+            (identifier)
+            body: (block
+              (case_clause
+                name: (identifier)
+                body: (block
+                  (statement
+                    head: (identifier))))
+              (case_clause
+                name: (identifier)
+                body: (block
+                  (statement
+                    head: (identifier)
+                    (identifier))
+                  (statement
+                    head: (identifier))))))))))
   (fact_declaration
     name: (identifier)
     body: (block
       (must_clause
-        (identifier)
         (call_expression
           function: (identifier)
           arguments: (argument_list
-            (number_literal)
-            (number_literal)))
-        (inline_expression
-          (number_literal)))))
+            (call_expression
+              function: (identifier)
+              arguments: (argument_list
+                (number_literal)
+                (number_literal)))
+            (number_literal))))))
   (test_declaration
     name: (text_literal
       (text_content))
     body: (block
-      (host_statement
+      (firm_statement
         name: (identifier)
         value: (inline_expression
           (call_expression
@@ -174,15 +188,13 @@ test 'blinker oscillates with period 2'
               (number_literal)
               (number_literal)))))
       (want_statement
-        (identifier)
-        (inline_expression
-          (call_expression
-            function: (identifier)
-            arguments: (argument_list
-              (member_expression
-                object: (identifier)
-                property: (identifier))
-              (number_literal)))))
+        (call_expression
+          function: (identifier)
+          arguments: (argument_list
+            (member_expression
+              object: (identifier)
+              property: (identifier))
+            (number_literal))))
       (want_statement
         (identifier)
         (inline_expression
@@ -190,4 +202,11 @@ test 'blinker oscillates with period 2'
             function: (identifier)
             arguments: (argument_list
               (identifier)
+              (identifier)))))
+      (want_statement
+        (identifier)
+        (inline_expression
+          (call_expression
+            function: (identifier)
+            arguments: (argument_list
               (identifier))))))))

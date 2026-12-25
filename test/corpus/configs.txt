@@ -2,19 +2,23 @@
 Deck manifest configuration
 ==================
 
-deck flux
+deck @fate/flux
   head 'Interactive cellular automata'
   mark '0.0.1'
   lock 'Apache-2.0'
   boot ./code/boot
   test ./test
-  link @term/base, mark '0.0.x'
+  link @fate/base, mark '0.0.x'
+  work build
+    task build-site
 
 ---
 
 (source_file
   (deck_declaration
-    name: (identifier)
+    name: (path_expression
+      (identifier)
+      (identifier))
     body: (block
       (head_clause
         (text_literal
@@ -40,7 +44,12 @@ deck flux
           (identifier))
         (mark_clause
           (text_literal
-            (text_content)))))))
+            (text_content))))
+      (work_declaration
+        name: (identifier)
+        body: (block
+          (task_declaration
+            name: (identifier)))))))
 
 ==================
 CLI hook and HTTP dock routes
@@ -110,12 +119,12 @@ Role globs and sandbox policy declarations
 ==================
 
 role book
-  take @/book/**/*.term
-    miss @/book/**/(code|view)/**/*.term
+  take @/book/**/*.fate
+    miss @/book/**/(code|view)/**/*.fate
 
 role code
   mark concise
-  take **/*.term
+  take **/*.fate
 
 sandbox network
   allow host, 'api.example.com'

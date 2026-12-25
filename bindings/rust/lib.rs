@@ -1,4 +1,4 @@
-//! This crate provides Term (`.term` and `.tree`) language support for the [tree-sitter][] parsing library.
+//! This crate provides Fate (`.fate`) language support for the [tree-sitter][] parsing library.
 //!
 //! Typically, you will use the [`LANGUAGE`] constant to add this language to a
 //! tree-sitter [`Parser`][], and then use the parser to parse some code:
@@ -8,13 +8,14 @@
 //! task greet
 //!   take user, like profile
 //!   like text
+//!
 //!   back 'Hello, {user.name}'
 //! "#;
 //! let mut parser = tree_sitter::Parser::new();
-//! let language = tree_sitter_term::LANGUAGE;
+//! let language = tree_sitter_fate::LANGUAGE;
 //! parser
 //!     .set_language(&language.into())
-//!     .expect("Error loading Term parser");
+//!     .expect("Error loading Fate parser");
 //! let tree = parser.parse(code, None).unwrap();
 //! assert!(!tree.root_node().has_error());
 //! ```
@@ -25,33 +26,33 @@
 use tree_sitter_language::LanguageFn;
 
 extern "C" {
-    fn tree_sitter_term() -> *const ();
+    fn tree_sitter_fate() -> *const ();
 }
 
-/// The tree-sitter [`LanguageFn`] for Term (`.term` and `.tree`).
-pub const LANGUAGE: LanguageFn = unsafe { LanguageFn::from_raw(tree_sitter_term) };
+/// The tree-sitter [`LanguageFn`] for Fate (`.fate`).
+pub const LANGUAGE: LanguageFn = unsafe { LanguageFn::from_raw(tree_sitter_fate) };
 
 /// The content of the [`node-types.json`][] file for this grammar.
 ///
 /// [`node-types.json`]: https://tree-sitter.github.io/tree-sitter/using-parsers#static-node-types
 pub const NODE_TYPES: &str = include_str!("../../src/node-types.json");
 
-/// The syntax highlighting query for Term (`.term` and `.tree`).
+/// The syntax highlighting query for Fate (`.fate`).
 pub const HIGHLIGHTS_QUERY: &str = include_str!("../../queries/highlights.scm");
 
-/// The indentation query for Term (`.term` and `.tree`).
+/// The indentation query for Fate (`.fate`).
 pub const INDENTS_QUERY: &str = include_str!("../../queries/indents.scm");
 
-/// The locals query for Term (`.term` and `.tree`).
+/// The locals query for Fate (`.fate`).
 pub const LOCALS_QUERY: &str = include_str!("../../queries/locals.scm");
 
-/// The folding query for Term (`.term` and `.tree`).
+/// The folding query for Fate (`.fate`).
 pub const FOLDS_QUERY: &str = include_str!("../../queries/folds.scm");
 
-/// The language injection query for Term (`.term` and `.tree`).
+/// The language injection query for Fate (`.fate`).
 pub const INJECTIONS_QUERY: &str = include_str!("../../queries/injections.scm");
 
-/// The symbol tags query for Term (`.term` and `.tree`).
+/// The symbol tags query for Fate (`.fate`).
 pub const TAGS_QUERY: &str = include_str!("../../queries/tags.scm");
 
 #[cfg(test)]
@@ -63,18 +64,23 @@ mod tests {
         let mut parser = tree_sitter::Parser::new();
         parser
             .set_language(&LANGUAGE.into())
-            .expect("Error loading Term parser");
+            .expect("Error loading Fate parser");
     }
 
     #[test]
-    fn test_parses_modern_term_constructs() {
+    fn test_parses_modern_fate_constructs() {
         let source = r#"
-load @term/base/list
+load @fate/base/list
   find length
 bear ./sub
 
 sandbox network
   allow host, 'api.example.com'
+
+mold invalid-port, like defect
+  bind note, 'port must be between 1 and 65535'
+  bind mark, 400
+  link port, like number
 
 band numeric
   mark shared
@@ -84,47 +90,94 @@ suit coach
     task score
       take self
       like number
+
       back self.years
+
+lace gzip-archive, mark bytes
+  take archive, like gzip-file
+
+  u8 0x1f
+  u8 0x8b
+  u32-le archive.modified-time
+  bytes archive.compressed-data
 
 task demo
   take user, like profile
   like text
-  save n, grid.cells.length
-  save cell, matrix.0.1
-  save entry, table.{key}
-  save chained, a.b(x).c(y)
-  save maybe-name, user.name?
-  save stmt, make statement.dock
-  save sq, $x^2 + 1$
-  save q, query(select * from users where id = {{user-id}})
-  save p, pattern([0-9]{2,4})
-  save g, glob(**/*.(ts|js))
-  save s, schedule(0 9 * * 1-5)
-  save prose
+
+  lead is-present(user.name)
+  land is-present(back)
+
+  firm n, grid.cells.length
+  firm cell, matrix.0.1
+  firm entry, table.{key}
+  firm chained, a.b(x).c(y)
+  firm maybe-name, user.name?
+  firm stmt, make statement.dock
+  firm sq, $x^2 + 1$
+  firm q, query(select * from users where id = {{user-id}})
+  firm p, pattern([0-9]{2,4})
+  firm g, glob(**/*.(ts|js))
+  firm s, schedule(0 9 * * 1-5)
+  flex items, make list
+
+  items.push(user.name)
+
+  firm prose
     text
       Hello {user.name}
       Line two
-  save embedded
-    role rust
-      fn add(a: i64, b: i64) -> i64 { a + b }
-  fork test, is-above n, 0
-    hold
-      wait fs.read-file(./data/config.json)
+
+  firm backup, wait tool
+    command
+      pg_dump
+      --host localhost
+      --port {port}
+    bind timeout, 120s
+
+  risk
+    wait fs.read-file(./data/config.json)
+    hook halt
+      take problem
+      halt invalid-port
+        bind port, 0
+    hook end
+      cleanup()
+
+  fork
+    case is-above(n, 0)
       back 'ok: {user.name}'
     miss
-      halt 'empty'
+      halt invalid-port
+        bind port, n
 
 dock /api/todos/:id
   task get
     back json-response(200)
 
-fact zero-is-even
-  must is-equal modulo(0, 2), 0
+rule even-sum-has-half
+  take a, like integer
+  take b, like integer
+  lead even-a
+    have k, like integer
+      math a = 2 * k
+  hold
+    have n, like integer
+      math a + b = 2 * n
+  show
+    draw even-a
+      take k
+      take proof-a
+    find math k + k
+    ring
+
+test 'demo passes'
+  want is-same(add(1, 2), 3)
 "#;
         let mut parser = tree_sitter::Parser::new();
         parser
             .set_language(&LANGUAGE.into())
-            .expect("Error loading Term parser");
+            .expect("Error loading Fate parser");
         let tree = parser.parse(source, None).expect("parse returned None");
         assert!(
             !tree.root_node().has_error(),

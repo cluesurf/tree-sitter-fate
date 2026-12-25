@@ -1,5 +1,5 @@
 ==================
-Form with links and defaults
+Form and mold with links, defaults, and rest fields
 ==================
 
 form world
@@ -8,6 +8,11 @@ form world
   link cells, like list, like number
   link born-last, like number
     fall 0
+
+mold packet
+  link magic, like u16-le
+  link payload, like bytes
+    rest true
 
 ---
 
@@ -32,24 +37,43 @@ form world
         (like_clause
           type: (identifier))
         body: (block
-          (statement
-            head: (identifier)
-            (number_literal)))))))
+          (fall_clause
+            (number_literal))))))
+  (mold_declaration
+    name: (identifier)
+    body: (block
+      (link_clause
+        name: (identifier)
+        (like_clause
+          type: (identifier)))
+      (link_clause
+        name: (identifier)
+        (like_clause
+          type: (identifier))
+        body: (block
+          (rest_clause
+            value: (boolean_literal)))))))
 
 ==================
-Task with parameters, host, save, and control flow
+Task with firm, flex, save, fork, and miss control flow
 ==================
 
-task max-number
-  take first, like number
-  take second, like number
-
+task clamp-count
+  take input, like number
+  take limit, like number
   like number
 
-  fork test, is-above first, second
-    hold
-      back first
-  back second
+  firm floor, 0
+  flex current, input
+
+  fork
+    case is-below(current, floor)
+      save current, floor
+    case is-above(current, limit)
+      save current, limit
+    miss
+      save current, input
+  back current
 
 ---
 
@@ -67,18 +91,44 @@ task max-number
           type: (identifier)))
       (like_clause
         type: (identifier))
+      (firm_statement
+        name: (identifier)
+        value: (inline_expression
+          (number_literal)))
+      (flex_statement
+        name: (identifier)
+        value: (inline_expression
+          (identifier)))
       (fork_statement
-        (identifier)
-        (inline_clause
-          head: (identifier)
-          (identifier))
-        (inline_expression
-          (identifier))
         body: (block
-          (hold_statement
+          (case_clause
+            name: (call_expression
+              function: (identifier)
+              arguments: (argument_list
+                (identifier)
+                (identifier)))
             body: (block
-              (back_statement
-                (identifier))))))
+              (save_statement
+                target: (identifier)
+                value: (inline_expression
+                  (identifier)))))
+          (case_clause
+            name: (call_expression
+              function: (identifier)
+              arguments: (argument_list
+                (identifier)
+                (identifier)))
+            body: (block
+              (save_statement
+                target: (identifier)
+                value: (inline_expression
+                  (identifier)))))
+          (miss_statement
+            body: (block
+              (save_statement
+                target: (identifier)
+                value: (inline_expression
+                  (identifier)))))))
       (back_statement
         (identifier)))))
 
@@ -86,9 +136,10 @@ task max-number
 Load and find imports
 ==================
 
-load @term/base/text
+load @fate/base/text
   find trim
   find contains, name text-contains
+  find role math
 
 ---
 
@@ -105,7 +156,10 @@ load @term/base/text
         name: (identifier)
         (inline_clause
           head: (identifier)
-          (identifier))))))
+          (identifier)))
+      (find_statement
+        kind: (identifier)
+        name: (identifier)))))
 
 ==================
 Mask and wear declarations
@@ -209,16 +263,16 @@ task first
   # inner comment
   sift value
     case some
-      link item
+      take item
       back item
-    case none
+    miss
       back 0
 
 # top-level comment before next declaration
 mine expr
   walk tokens
-    take tok
-    back tok
+    take token
+    back token
 
 mint expr
   back 'ok'
@@ -236,12 +290,11 @@ mint expr
           (case_clause
             name: (identifier)
             body: (block
-              (link_clause
+              (take_clause
                 name: (identifier))
               (back_statement
                 (identifier))))
-          (case_clause
-            name: (identifier)
+          (miss_statement
             body: (block
               (back_statement
                 (number_literal))
@@ -264,11 +317,11 @@ mint expr
           (text_content))))))
 
 ==================
-Suit, band, bear, halt, and wait declarations
+Suit, band, bear, risk, halt, and wait declarations
 ==================
 
 bear ./sub
-bear @term/base/list
+bear @fate/base/list
 
 band numeric
   mark shared
@@ -283,12 +336,13 @@ suit coach
 task safe-read
   take path, like text
   like text
-  fork
-    mark unsafe
+  risk
     wait fs.read-file(path)
-  halt take
-    take problem
-    halt problem.note
+    hook halt
+      take problem
+      halt problem.note
+    hook end
+      close-handle(path)
 
 ---
 
@@ -332,23 +386,29 @@ task safe-read
           type: (identifier)))
       (like_clause
         type: (identifier))
-      (fork_statement
+      (risk_statement
         body: (block
-          (mark_clause
-            (identifier))
           (wait_statement
             (call_expression
               function: (member_expression
                 object: (identifier)
                 property: (identifier))
               arguments: (argument_list
-                (identifier))))))
-      (halt_statement
-        (identifier)
-        body: (block
-          (take_clause
-            name: (identifier))
-          (halt_statement
-            (member_expression
-              object: (identifier)
-              property: (identifier))))))))
+                (identifier))))
+          (hook_declaration
+            name: (identifier)
+            body: (block
+              (take_clause
+                name: (identifier))
+              (halt_statement
+                (member_expression
+                  object: (identifier)
+                  property: (identifier)))))
+          (hook_declaration
+            name: (identifier)
+            body: (block
+              (statement
+                head: (call_expression
+                  function: (identifier)
+                  arguments: (argument_list
+                    (identifier)))))))))))

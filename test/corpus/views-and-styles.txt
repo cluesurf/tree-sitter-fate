@@ -1,16 +1,18 @@
 ==================
-Declarative view component
+Declarative view component with host primitives
 ==================
 
 view flux-app
-  take host, like view
-  view div
+  take count, like number
+  host block
     bind class, 'wrap'
-    view button
-      bind class, 'btn'
-      hook click
-        step-world-sig world-sig, rules-sig
-      'Step'
+    host flow
+      bind gap, 8px
+      host button
+        bind class, 'btn'
+        hook click
+          step-world(count)
+        'Step'
 
 ---
 
@@ -22,7 +24,7 @@ view flux-app
         name: (identifier)
         (like_clause
           type: (identifier)))
-      (view_declaration
+      (host_statement
         name: (identifier)
         body: (block
           (bind_clause
@@ -30,78 +32,84 @@ view flux-app
             value: (inline_expression
               (text_literal
                 (text_content))))
-          (view_declaration
+          (host_statement
             name: (identifier)
             body: (block
               (bind_clause
                 name: (identifier)
                 value: (inline_expression
-                  (text_literal
-                    (text_content))))
-              (hook_declaration
+                  (number_literal)))
+              (host_statement
                 name: (identifier)
                 body: (block
+                  (bind_clause
+                    name: (identifier)
+                    value: (inline_expression
+                      (text_literal
+                        (text_content))))
+                  (hook_declaration
+                    name: (identifier)
+                    body: (block
+                      (statement
+                        head: (call_expression
+                          function: (identifier)
+                          arguments: (argument_list
+                            (identifier))))))
                   (statement
-                    head: (identifier)
-                    (identifier)
-                    (inline_expression
-                      (identifier)))))
-              (statement
-                head: (text_literal
-                  (text_content))))))))))
+                    head: (text_literal
+                      (text_content))))))))))))
 
 ==================
-Look and face stylesheet rules
+Look, face, tone, knit, and flow stylesheet rules
 ==================
 
-host paper, tint hex, '09090b'
+firm paper, tint(hex, '09090b')
 
-base style
-  find(body)
-  have margin, 0
-  have padding, 24px
-  have background, paper
+tone palette
+  firm surface, '#09090b'
+  firm ink, '#fafafa'
 
-face btn
+face button-base
   have border, 1px, solid, line
   case hover
     have opacity, 0.85
 
-look theme
-  have color, ink
+look primary-button
+  knit button-base
+  have padding, 12px
+  have background, paper
+
+flow fade-in
+  step 0%
+    have opacity, 0
+  step 100%
+    have opacity, 1
 
 ---
 
 (source_file
-  (host_statement
+  (firm_statement
     name: (identifier)
-    value: (inline_clause
-      head: (identifier)
-      (identifier))
-    (inline_expression
-      (text_literal
-        (text_content))))
-  (statement
-    head: (identifier)
-    (identifier)
+    value: (inline_expression
+      (call_expression
+        function: (identifier)
+        arguments: (argument_list
+          (identifier)
+          (text_literal
+            (text_content))))))
+  (tone_declaration
+    name: (identifier)
     body: (block
-      (statement
-        head: (call_expression
-          function: (identifier)
-          arguments: (argument_list
-            (identifier))))
-      (have_clause
-        (identifier)
-        (inline_expression
-          (number_literal)))
-      (have_clause
-        (identifier)
-        (inline_expression
-          (number_literal)))
-      (have_clause
-        (identifier)
-        (inline_expression
-          (identifier)))))
+      (firm_statement
+        name: (identifier)
+        value: (inline_expression
+          (text_literal
+            (text_content))))
+      (firm_statement
+        name: (identifier)
+        value: (inline_expression
+          (text_literal
+            (text_content))))))
   (face_declaration
     name: (identifier)
     body: (block
@@ -123,7 +131,30 @@ look theme
   (look_declaration
     name: (identifier)
     body: (block
+      (knit_clause
+        (identifier))
       (have_clause
         (identifier)
         (inline_expression
-          (identifier))))))
+          (number_literal)))
+      (have_clause
+        (identifier)
+        (inline_expression
+          (identifier)))))
+  (flow_declaration
+    name: (identifier)
+    body: (block
+      (step_statement
+        (number_literal)
+        body: (block
+          (have_clause
+            (identifier)
+            (inline_expression
+              (number_literal)))))
+      (step_statement
+        (number_literal)
+        body: (block
+          (have_clause
+            (identifier)
+            (inline_expression
+              (number_literal))))))))

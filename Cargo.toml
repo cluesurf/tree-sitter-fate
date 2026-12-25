@@ -1,14 +1,14 @@
 [package]
-name = "tree-sitter-term"
-description = "Tree-sitter grammar for the Term (.term and .tree) programming language"
+name = "tree-sitter-fate"
+description = "Tree-sitter grammar for the Fate (.fate) programming language"
 version = "0.1.0"
-authors = ["ClueSurf <desk@term.surf>"]
+authors = ["ClueSurf <desk@fate.surf>"]
 license = "Apache-2.0"
 readme = "README.md"
-keywords = ["incremental", "parsing", "tree-sitter", "term", "tree"]
+keywords = ["incremental", "parsing", "tree-sitter", "fate"]
 categories = ["parsing", "text-editors"]
-repository = "https://github.com/cluesurf/tree-sitter-term"
-homepage = "https://term.surf"
+repository = "https://github.com/cluesurf/tree-sitter-fate"
+homepage = "https://fate.surf"
 edition = "2021"
 autoexamples = false
 

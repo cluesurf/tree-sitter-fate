@@ -1,55 +1,70 @@
 ==================
-Numbers and booleans
+Numbers, units, and booleans
 ==================
 
-save dec, 42
-save neg, -1
-save flt, 3.14
-save sep, 1_000
-save hex, 0xFF
-save bin, 0b1010
-save oct, 0o755
-save uni, 0u03bb
-save ok, true
-save bad, false
+firm dec, 42
+firm neg, -1
+firm flt, 3.14
+firm sep, 1_000
+firm hex, 0xFF
+firm bin, 0b1010
+firm oct, 0o755
+firm uni, 0u03bb
+firm dur, 120s
+firm cap, 16mb
+firm ok, true
+flex bad, false
+save bad, true
 
 ---
 
 (source_file
-  (save_statement
-    target: (identifier)
+  (firm_statement
+    name: (identifier)
     value: (inline_expression
       (number_literal)))
-  (save_statement
-    target: (identifier)
+  (firm_statement
+    name: (identifier)
     value: (inline_expression
       (number_literal)))
-  (save_statement
-    target: (identifier)
+  (firm_statement
+    name: (identifier)
     value: (inline_expression
       (number_literal)))
-  (save_statement
-    target: (identifier)
+  (firm_statement
+    name: (identifier)
     value: (inline_expression
       (number_literal)))
-  (save_statement
-    target: (identifier)
+  (firm_statement
+    name: (identifier)
     value: (inline_expression
       (number_literal)))
-  (save_statement
-    target: (identifier)
+  (firm_statement
+    name: (identifier)
     value: (inline_expression
       (number_literal)))
-  (save_statement
-    target: (identifier)
+  (firm_statement
+    name: (identifier)
     value: (inline_expression
       (number_literal)))
-  (save_statement
-    target: (identifier)
+  (firm_statement
+    name: (identifier)
     value: (inline_expression
       (rune_literal)))
-  (save_statement
-    target: (identifier)
+  (firm_statement
+    name: (identifier)
+    value: (inline_expression
+      (number_literal)))
+  (firm_statement
+    name: (identifier)
+    value: (inline_expression
+      (number_literal)))
+  (firm_statement
+    name: (identifier)
+    value: (inline_expression
+      (boolean_literal)))
+  (flex_statement
+    name: (identifier)
     value: (inline_expression
       (boolean_literal)))
   (save_statement
@@ -62,17 +77,17 @@ Text literals with interpolation, escapes, and hash symbols
 ==================
 
 # Line comment above statement
-host line, 'B{born-text}/S{survive-text}'
-host ansi, '\e[2J\e[H'
-host hash-row, '{row}#'
-host json, '{"a":1}'
-host esc, '\u(03bb) \x(1234) \0\a\b\t\n\v\f\r\\\'\"\[\]\(\)\{\}'
+firm line, 'B{born-text}/S{survive-text}'
+firm ansi, '\e[2J\e[H'
+firm hash-row, '{row}#'
+firm json, '{"a":1}'
+firm esc, '\u(03bb) \x(1234) \0\a\b\t\n\v\f\r\\\'\"\[\]\(\)\{\}'
 
 ---
 
 (source_file
   (comment)
-  (host_statement
+  (firm_statement
     name: (identifier)
     value: (inline_expression
       (text_literal
@@ -84,7 +99,7 @@ host esc, '\u(03bb) \x(1234) \0\a\b\t\n\v\f\r\\\'\"\[\]\(\)\{\}'
         (interpolation
           (inline_expression
             (identifier))))))
-  (host_statement
+  (firm_statement
     name: (identifier)
     value: (inline_expression
       (text_literal
@@ -92,7 +107,7 @@ host esc, '\u(03bb) \x(1234) \0\a\b\t\n\v\f\r\\\'\"\[\]\(\)\{\}'
         (text_content)
         (escape_sequence)
         (text_content))))
-  (host_statement
+  (firm_statement
     name: (identifier)
     value: (inline_expression
       (text_literal
@@ -100,13 +115,13 @@ host esc, '\u(03bb) \x(1234) \0\a\b\t\n\v\f\r\\\'\"\[\]\(\)\{\}'
           (inline_expression
             (identifier)))
         (text_content))))
-  (host_statement
+  (firm_statement
     name: (identifier)
     value: (inline_expression
       (text_literal
         (text_content)
         (text_content))))
-  (host_statement
+  (firm_statement
     name: (identifier)
     value: (inline_expression
       (text_literal
@@ -136,7 +151,7 @@ host esc, '\u(03bb) \x(1234) \0\a\b\t\n\v\f\r\\\'\"\[\]\(\)\{\}'
 Indented text and role text blocks
 ==================
 
-save prose
+firm prose
   text
     Hello World
 
@@ -145,7 +160,7 @@ save prose
     - foo
     - bar
 
-save greeting
+firm greeting
   role text
     Hello {name}
     Welcome to <project>
@@ -153,14 +168,14 @@ save greeting
 ---
 
 (source_file
-  (save_statement
-    target: (identifier)
+  (firm_statement
+    name: (identifier)
     body: (block
       (grammar_literal
         name: (identifier)
         body: (grammar_body))))
-  (save_statement
-    target: (identifier)
+  (firm_statement
+    name: (identifier)
     body: (block
       (grammar_literal
         name: (identifier)
@@ -170,25 +185,26 @@ save greeting
               (identifier))))))))
 
 ==================
-Nested calls and dot member expressions
+Receiver methods, nested calls, and dot member expressions
 ==================
 
-host half, divide(subtract(value, modulo(value, 2)), 2)
-host count, grid.cells.length
-host alive, compute-stats(after-four).alive
+firm half, divide(subtract(value, modulo(value, 2)), 2)
+firm count, grid.cells.length
+firm alive, compute-stats(after-four).alive
+items.push(entry)
 self.add-point(x, y)
 a.b(x).c(y)
-host item, matrix.0.1
-host entry, table.{key}
-host maybe-name, user.name?
-host email, user.profile?.email
+firm item, matrix.0.1
+firm entry, table.{key}
+firm maybe-name, user.name?
+firm email, user.profile?.email
 save self.count, 1
 make statement.dock
 
 ---
 
 (source_file
-  (host_statement
+  (firm_statement
     name: (identifier)
     value: (inline_expression
       (call_expression
@@ -204,7 +220,7 @@ make statement.dock
                   (identifier)
                   (number_literal)))))
           (number_literal)))))
-  (host_statement
+  (firm_statement
     name: (identifier)
     value: (inline_expression
       (member_expression
@@ -212,7 +228,7 @@ make statement.dock
           object: (identifier)
           property: (identifier))
         property: (identifier))))
-  (host_statement
+  (firm_statement
     name: (identifier)
     value: (inline_expression
       (member_expression
@@ -221,6 +237,13 @@ make statement.dock
           arguments: (argument_list
             (identifier)))
         property: (identifier))))
+  (statement
+    head: (call_expression
+      function: (member_expression
+        object: (identifier)
+        property: (identifier))
+      arguments: (argument_list
+        (identifier))))
   (statement
     head: (call_expression
       function: (member_expression
@@ -241,7 +264,7 @@ make statement.dock
         property: (identifier))
       arguments: (argument_list
         (identifier))))
-  (host_statement
+  (firm_statement
     name: (identifier)
     value: (inline_expression
       (member_expression
@@ -249,7 +272,7 @@ make statement.dock
           object: (identifier)
           property: (number_literal))
         property: (number_literal))))
-  (host_statement
+  (firm_statement
     name: (identifier)
     value: (inline_expression
       (member_expression
@@ -257,13 +280,13 @@ make statement.dock
         property: (interpolation
           (inline_expression
             (identifier))))))
-  (host_statement
+  (firm_statement
     name: (identifier)
     value: (inline_expression
       (member_expression
         object: (identifier)
         property: (identifier))))
-  (host_statement
+  (firm_statement
     name: (identifier)
     value: (inline_expression
       (member_expression
@@ -287,15 +310,16 @@ make statement.dock
 Floats and slash paths do not collide with dot members
 ==================
 
-host pi, 3.14
+firm pi, 3.14
 load ./grid
 load ../shared/types
-load @term/base/list
+load @fate/base/list
+firm target, out/{index}
 
 ---
 
 (source_file
-  (host_statement
+  (firm_statement
     name: (identifier)
     value: (inline_expression
       (number_literal)))
@@ -310,4 +334,12 @@ load @term/base/list
     path: (path_expression
       (identifier)
       (identifier)
-      (identifier))))
+      (identifier)))
+  (firm_statement
+    name: (identifier)
+    value: (inline_expression
+      (path_expression
+        (identifier)
+        (interpolation
+          (inline_expression
+            (identifier)))))))

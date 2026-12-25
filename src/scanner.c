@@ -19,6 +19,8 @@ enum TokenType {
   PAREN_VERBATIM_CONTENT,
   INLINE_TEXT_START,
   INLINE_TEXT_CONTENT,
+  INLINE_MATH_START,
+  INLINE_MATH_CONTENT,
   TEXT_BLOCK_ENTER,
   TEXT_BLOCK_CONTENT,
   VERBATIM_BLOCK_BODY,
@@ -47,7 +49,7 @@ static inline void skip(TSLexer *lexer) {
 static inline bool is_interp_ident_start(int32_t c) {
   return (c >= 'a' && c <= 'z') ||
          (c >= 'A' && c <= 'Z') ||
-         c == '_' || c == '@' || c == '.' || c == '/' || c == '(';
+         c == '_';
 }
 
 static inline bool is_ascii_digit(int32_t c) {
@@ -113,10 +115,11 @@ static bool is_interpolation_ahead(
 }
 
 /*
- * Inspect `{` inside `math(...)` or `$...$`.
+ * Inspect `{` inside `math(...)`, inline `math ...`, or `$...$`.
  * Marks end immediately after the single `{` so non-interpolations (including
  * nested sets like `{{a, b}, {c, d}}`) consume only one literal `{` at a time.
- * Returns true ONLY for single-brace bare Term identifiers `{ident}`.
+ * Returns true for double-brace expressions `{{expr}}` or single-brace bare
+ * Fate identifiers `{ident}`.
  */
 static bool is_math_interpolation_ahead(TSLexer *lexer) {
   if (lexer->lookahead != '{') {
@@ -126,6 +129,14 @@ static bool is_math_interpolation_ahead(TSLexer *lexer) {
   lexer->mark_end(lexer);
 
   if (lexer->lookahead == '{') {
+    advance(lexer);
+    while (lexer->lookahead == ' ' || lexer->lookahead == '\t') {
+      advance(lexer);
+    }
+    int32_t next = lexer->lookahead;
+    if (is_interp_ident_start(next) || next == '(' || next == '\'' || is_ascii_digit(next)) {
+      return true;
+    }
     return false;
   }
 
@@ -142,7 +153,7 @@ static bool is_math_interpolation_ahead(TSLexer *lexer) {
   bool prev_dash = false;
   while (!lexer->eof(lexer)) {
     c = lexer->lookahead;
-    if ((c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z') || is_ascii_digit(c)) {
+    if ((c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z') || is_ascii_digit(c) || c == '_') {
       prev_dash = false;
       advance(lexer);
     } else if (c == '-' && !prev_dash) {
@@ -186,7 +197,7 @@ static bool scan_quoted_content(
         break;
       }
       if (math_mode ? is_math_interpolation_ahead(lexer)
-                    : is_interpolation_ahead(lexer, false, true)) {
+                    : is_interpolation_ahead(lexer, false, false)) {
         return false;
       }
       lexer->result_symbol = token_type;
@@ -260,6 +271,12 @@ static bool scan_paren_content(
       continue;
     }
 
+    if (c == '\r' || c == '\n') {
+      /* Stop unclosed balanced-paren grammar literals at end-of-line so a missing `)`
+         never swallows the rest of the source file. */
+      break;
+    }
+
     if (c == '{' && allow_interp) {
       if (has_content) {
         break;
@@ -322,8 +339,45 @@ static bool scan_inline_text_content(TSLexer *lexer) {
 }
 
 /*
- * Scan indented block content for `text` / `role text` blocks with `{expr}`
- * interpolation and backslash escapes.
+ * Scan inline `math ...` content through end of line.
+ * Uses math interpolation rules so set literals `{a, b}` remain literal math.
+ */
+static bool scan_inline_math_content(TSLexer *lexer) {
+  bool has_content = false;
+
+  while (!lexer->eof(lexer)) {
+    int32_t c = lexer->lookahead;
+    if (c == '\r' || c == '\n' || c == '\\') {
+      break;
+    }
+
+    if (c == '{') {
+      if (has_content) {
+        break;
+      }
+      if (is_math_interpolation_ahead(lexer)) {
+        return false;
+      }
+      lexer->result_symbol = INLINE_MATH_CONTENT;
+      return true;
+    }
+
+    advance(lexer);
+    has_content = true;
+  }
+
+  if (has_content) {
+    lexer->mark_end(lexer);
+    lexer->result_symbol = INLINE_MATH_CONTENT;
+    return true;
+  }
+
+  return false;
+}
+
+/*
+ * Scan indented block content for `text`, `role text`, `command`, and
+ * `role command` blocks with `{expr}` interpolation and backslash escapes.
  */
 static bool scan_text_block_content(
   Scanner *scanner,
@@ -357,7 +411,7 @@ static bool scan_text_block_content(
         line_indent = 0;
         while (lexer->lookahead == ' ' || lexer->lookahead == '\t') {
           if (lexer->lookahead == '\t') {
-            line_indent = (uint16_t)(line_indent + 2);
+            line_indent = (uint16_t)(base_indent + 1);
           } else {
             line_indent++;
           }
@@ -446,8 +500,9 @@ static bool scan_text_block_content(
 }
 
 /*
- * Scan a verbatim indented block (`role typescript`, `role rust`, `role query`,
- * `role math`, `role pattern`, `role glob`, `role schedule`, `role json`, etc.).
+ * Scan a verbatim indented block (`role fate`, `role typescript`, `role rust`,
+ * `role query`, `role math`, `role pattern`, `role glob`, `role schedule`,
+ * `role json`, `role lean`, `role wgsl`, etc.).
  * Preserves blank lines inside the block and stops cleanly before any line
  * indented at or less than the opener's indentation.
  */
@@ -470,7 +525,7 @@ static bool scan_verbatim_block_body(
       line_indent = 0;
       while (lexer->lookahead == ' ' || lexer->lookahead == '\t') {
         if (lexer->lookahead == '\t') {
-          line_indent = (uint16_t)(line_indent + 2);
+          line_indent = (uint16_t)(base_indent + 1);
         } else {
           line_indent++;
         }
@@ -530,7 +585,7 @@ static bool scan_verbatim_block_body(
   }
 }
 
-void *tree_sitter_term_external_scanner_create(void) {
+void *tree_sitter_fate_external_scanner_create(void) {
   Scanner *scanner = (Scanner *)calloc(1, sizeof(Scanner));
   if (scanner != NULL) {
     scanner->indent_stack[0] = 0;
@@ -540,11 +595,11 @@ void *tree_sitter_term_external_scanner_create(void) {
   return scanner;
 }
 
-void tree_sitter_term_external_scanner_destroy(void *payload) {
+void tree_sitter_fate_external_scanner_destroy(void *payload) {
   free(payload);
 }
 
-unsigned tree_sitter_term_external_scanner_serialize(void *payload, char *buffer) {
+unsigned tree_sitter_fate_external_scanner_serialize(void *payload, char *buffer) {
   Scanner *scanner = (Scanner *)payload;
   if (scanner == NULL || scanner->stack_len == 0) {
     return 0;
@@ -595,7 +650,7 @@ unsigned tree_sitter_term_external_scanner_serialize(void *payload, char *buffer
   return (unsigned)size;
 }
 
-void tree_sitter_term_external_scanner_deserialize(
+void tree_sitter_fate_external_scanner_deserialize(
   void *payload,
   const char *buffer,
   unsigned length
@@ -662,7 +717,7 @@ void tree_sitter_term_external_scanner_deserialize(
   scanner->paren_len = paren_count;
 }
 
-bool tree_sitter_term_external_scanner_scan(
+bool tree_sitter_fate_external_scanner_scan(
   void *payload,
   TSLexer *lexer,
   const bool *valid_symbols
@@ -741,7 +796,7 @@ bool tree_sitter_term_external_scanner_scan(
     return false;
   }
 
-  /* 4. Inline `text ...` line scope opener and content. */
+  /* 4a. Inline `text ...` line scope opener and content. */
   if (valid_symbols[INLINE_TEXT_START] && lexer->lookahead == ' ') {
     advance(lexer);
     lexer->mark_end(lexer);
@@ -752,6 +807,25 @@ bool tree_sitter_term_external_scanner_scan(
         lexer->lookahead != '\r' &&
         lexer->lookahead != '\n' &&
         lexer->lookahead != '#') {
+      /* Do not hijack `text {{` block headers. */
+      if (lexer->lookahead == '{') {
+        uint32_t braces = 0;
+        while (lexer->lookahead == '{') {
+          advance(lexer);
+          braces++;
+        }
+        if (braces >= 2) {
+          while (lexer->lookahead == ' ' || lexer->lookahead == '\t') {
+            advance(lexer);
+          }
+          if (lexer->eof(lexer) ||
+              lexer->lookahead == '\r' ||
+              lexer->lookahead == '\n' ||
+              lexer->lookahead == '#') {
+            return false;
+          }
+        }
+      }
       lexer->result_symbol = INLINE_TEXT_START;
       return true;
     }
@@ -786,24 +860,92 @@ bool tree_sitter_term_external_scanner_scan(
     }
   }
 
-  /* 5. Indented `text` / `role text` block content (already inside block). */
+  /* 4b. Inline `math ...` line scope opener and content. */
+  if (valid_symbols[INLINE_MATH_START] && lexer->lookahead == ' ') {
+    advance(lexer);
+    lexer->mark_end(lexer);
+    while (lexer->lookahead == ' ' || lexer->lookahead == '\t') {
+      advance(lexer);
+    }
+    if (!lexer->eof(lexer) &&
+        lexer->lookahead != '\r' &&
+        lexer->lookahead != '\n' &&
+        lexer->lookahead != '#' &&
+        lexer->lookahead != ',' &&
+        lexer->lookahead != ')' &&
+        lexer->lookahead != '}') {
+      /* Do not hijack `role math {{` block headers. */
+      if (lexer->lookahead == '{') {
+        uint32_t braces = 0;
+        while (lexer->lookahead == '{') {
+          advance(lexer);
+          braces++;
+        }
+        if (braces >= 2) {
+          while (lexer->lookahead == ' ' || lexer->lookahead == '\t') {
+            advance(lexer);
+          }
+          if (lexer->eof(lexer) ||
+              lexer->lookahead == '\r' ||
+              lexer->lookahead == '\n' ||
+              lexer->lookahead == '#') {
+            return false;
+          }
+        }
+      }
+      lexer->result_symbol = INLINE_MATH_START;
+      return true;
+    }
+    if (valid_symbols[NEWLINE]) {
+      if (lexer->lookahead == '\r') {
+        advance(lexer);
+        if (lexer->lookahead == '\n') {
+          advance(lexer);
+        }
+        lexer->mark_end(lexer);
+        lexer->result_symbol = NEWLINE;
+        return true;
+      }
+      if (lexer->lookahead == '\n') {
+        advance(lexer);
+        lexer->mark_end(lexer);
+        lexer->result_symbol = NEWLINE;
+        return true;
+      }
+      if (lexer->eof(lexer)) {
+        lexer->mark_end(lexer);
+        lexer->result_symbol = NEWLINE;
+        return true;
+      }
+    }
+    return false;
+  }
+
+  if (valid_symbols[INLINE_MATH_CONTENT]) {
+    if (lexer->lookahead != '\r' && lexer->lookahead != '\n' && !lexer->eof(lexer)) {
+      return scan_inline_math_content(lexer);
+    }
+  }
+
+  /* 5. Indented `text` / `role text` / `command` block content (already inside block). */
   if (valid_symbols[TEXT_BLOCK_CONTENT]) {
     return scan_text_block_content(scanner, lexer, valid_symbols);
   }
 
-  /* 6. Enter indented `text` / `role text` block when next non-blank line is deeper. */
+  /* 6. Enter indented `text` / `role text` / `command` block when next non-blank line is deeper. */
   if (valid_symbols[TEXT_BLOCK_ENTER] &&
       (lexer->get_column(lexer) == 0 ||
        lexer->lookahead == '\n' ||
        lexer->lookahead == '\r' ||
        lexer->eof(lexer))) {
     lexer->mark_end(lexer);
+    uint16_t current_indent = scanner->indent_stack[scanner->stack_len - 1];
     uint16_t line_indent = 0;
     for (;;) {
       line_indent = 0;
       while (lexer->lookahead == ' ' || lexer->lookahead == '\t') {
         if (lexer->lookahead == '\t') {
-          line_indent = (uint16_t)(line_indent + 2);
+          line_indent = (uint16_t)(current_indent + 1);
         } else {
           line_indent++;
         }
@@ -823,7 +965,6 @@ bool tree_sitter_term_external_scanner_scan(
       break;
     }
 
-    uint16_t current_indent = scanner->indent_stack[scanner->stack_len - 1];
     if (!lexer->eof(lexer) && line_indent > current_indent) {
       lexer->result_symbol = TEXT_BLOCK_ENTER;
       return true;
@@ -844,7 +985,7 @@ bool tree_sitter_term_external_scanner_scan(
     return false;
   }
 
-  /* 7. Verbatim indented blocks (`role typescript`, `role rust`, `role query`, etc.). */
+  /* 7. Verbatim indented blocks (`role fate`, `role typescript`, `role rust`, `role query`, etc.). */
   if (valid_symbols[VERBATIM_BLOCK_BODY] &&
       (lexer->get_column(lexer) == 0 ||
        lexer->lookahead == '\n' ||
@@ -903,12 +1044,8 @@ bool tree_sitter_term_external_scanner_scan(
     uint16_t indent_length = 0;
     for (;;) {
       indent_length = 0;
-      while (lexer->lookahead == ' ' || lexer->lookahead == '\t') {
-        if (lexer->lookahead == '\t') {
-          indent_length = (uint16_t)(indent_length + 2);
-        } else {
-          indent_length++;
-        }
+      while (lexer->lookahead == ' ') {
+        indent_length++;
         skip(lexer);
       }
       if (lexer->lookahead == '\r') {

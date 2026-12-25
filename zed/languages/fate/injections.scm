@@ -1,4 +1,4 @@
-; Term (.term and .tree) language injections
+; Fate (.fate) language injections
 
 ; 1. SQL in `query(...)`, `role query`, and `role sql` blocks
 ((grammar_literal
@@ -7,7 +7,7 @@
   (#match? @_lang "^(query|sql)$")
   (#set! injection.language "sql"))
 
-; 2. Typst math in `math(...)`, `role math`, and `$...$` shorthand
+; 2. Typst math in `math(...)`, `math ...`, `role math`, and `$...$` shorthand
 ((grammar_literal
   name: (identifier) @_lang
   body: (grammar_body) @injection.content)
@@ -25,7 +25,7 @@
   (#eq? @_lang "pattern")
   (#set! injection.language "regex"))
 
-; 4. Verbatim embedded host language blocks (`role <lang>`)
+; 4. Verbatim embedded language blocks (`role <lang>`)
 ((grammar_literal
   name: (identifier) @_lang
   body: (grammar_body) @injection.content)
@@ -65,7 +65,7 @@
 ((grammar_literal
   name: (identifier) @_lang
   body: (grammar_body) @injection.content)
-  (#eq? @_lang "json")
+  (#match? @_lang "^(json|ndjson)$")
   (#set! injection.language "json"))
 
 ((grammar_literal
@@ -113,5 +113,53 @@
 ((grammar_literal
   name: (identifier) @_lang
   body: (grammar_body) @injection.content)
-  (#match? @_lang "^(shell|bash)$")
+  (#match? @_lang "^(shell|bash|command)$")
   (#set! injection.language "bash"))
+
+((grammar_literal
+  name: (identifier) @_lang
+  body: (grammar_body) @injection.content)
+  (#eq? @_lang "latex")
+  (#set! injection.language "latex"))
+
+((grammar_literal
+  name: (identifier) @_lang
+  body: (grammar_body) @injection.content)
+  (#eq? @_lang "lean")
+  (#set! injection.language "lean"))
+
+((grammar_literal
+  name: (identifier) @_lang
+  body: (grammar_body) @injection.content)
+  (#eq? @_lang "glsl")
+  (#set! injection.language "glsl"))
+
+((grammar_literal
+  name: (identifier) @_lang
+  body: (grammar_body) @injection.content)
+  (#eq? @_lang "wgsl")
+  (#set! injection.language "wgsl"))
+
+((grammar_literal
+  name: (identifier) @_lang
+  body: (grammar_body) @injection.content)
+  (#eq? @_lang "llvm")
+  (#set! injection.language "llvm"))
+
+((grammar_literal
+  name: (identifier) @_lang
+  body: (grammar_body) @injection.content)
+  (#eq? @_lang "wat")
+  (#set! injection.language "wat"))
+
+((grammar_literal
+  name: (identifier) @_lang
+  body: (grammar_body) @injection.content)
+  (#eq? @_lang "c")
+  (#set! injection.language "c"))
+
+((grammar_literal
+  name: (identifier) @_lang
+  body: (grammar_body) @injection.content)
+  (#match? @_lang "^(fate|term)$")
+  (#set! injection.language "fate"))

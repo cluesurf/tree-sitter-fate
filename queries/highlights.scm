@@ -1,5 +1,5 @@
-; Term (.term and .tree) syntax highlighting queries
-; Matches Term's clean non-italic semantic palette across GitHub Linguist, Zed, Neovim, and Helix.
+; Fate (.fate) syntax highlighting queries
+; Matches Fate's clean non-italic semantic palette across GitHub Linguist, Zed, Neovim, and Helix.
 
 ; ---- Comments ----
 
@@ -76,6 +76,9 @@
 (form_declaration "form" @keyword.type)
 (form_declaration name: (identifier) @type.definition)
 
+(mold_declaration "mold" @keyword.type)
+(mold_declaration name: (identifier) @type.definition)
+
 (mask_declaration "mask" @keyword.type)
 (mask_declaration name: (identifier) @type.definition)
 
@@ -91,6 +94,9 @@
 (task_declaration "task" @keyword.function)
 (task_declaration name: (identifier) @function)
 
+(lace_declaration "lace" @keyword.function)
+(lace_declaration name: (identifier) @function)
+
 (view_declaration "view" @keyword.function)
 (view_declaration name: (identifier) @tag)
 
@@ -99,6 +105,12 @@
 
 (face_declaration "face" @keyword.type)
 (face_declaration name: (identifier) @type.definition)
+
+(tone_declaration "tone" @keyword)
+(tone_declaration name: (identifier) @type.definition)
+
+(flow_declaration "flow" @keyword.function)
+(flow_declaration name: (identifier) @function)
 
 (rule_declaration "rule" @keyword.conditional)
 (rule_declaration name: (identifier) @function)
@@ -113,6 +125,9 @@
 (hook_declaration name: (identifier) @function)
 
 (dock_declaration "dock" @keyword.directive)
+
+(work_declaration "work" @keyword.directive)
+(work_declaration name: (identifier) @function)
 
 (tree_declaration "tree" @keyword.function)
 (tree_declaration name: (identifier) @function.macro)
@@ -141,20 +156,29 @@
 
 ; ---- Proof, contract & assertion clauses ----
 
+(seat_clause "seat" @keyword)
+(seat_clause name: (identifier) @variable.parameter)
+
+(lead_clause "lead" @keyword.conditional)
+(land_clause "land" @keyword.conditional)
 (have_clause "have" @keyword.conditional)
 (must_clause "must" @keyword.conditional)
+(show_statement "show" @keyword.conditional)
 (want_statement "want" @keyword.conditional)
 
-; ---- Control flow ----
+; ---- Control flow & execution ----
 
 (fork_statement "fork" @keyword.conditional)
 (hold_statement "hold" @keyword.conditional)
 (miss_statement "miss" @keyword.conditional)
 (sift_statement "sift" @keyword.conditional)
 (walk_statement "walk" @keyword.repeat)
+(step_statement "step" @keyword)
+(risk_statement "risk" @keyword.conditional)
 (back_statement "back" @keyword.return)
 (halt_statement "halt" @keyword.return)
 (wait_statement "wait" @keyword)
+(tool_statement "tool" @keyword)
 
 ; ---- Variables, parameters, types & fields ----
 
@@ -165,7 +189,7 @@
 (like_clause type: (identifier) @type)
 (like_clause
   type: (identifier) @type.builtin
-  (#match? @type.builtin "^(text|number|boolean|void|list|hash|maybe|result|float|integer|natural-number|size|bytes|rune|dynamic|unknown|task|self|name|view|form|term|seed|signal|world)$"))
+  (#match? @type.builtin "^(text|number|boolean|void|list|hash|maybe|result|float|integer|natural|natural-number|rational|real|size|usize|isize|u8|u16|u32|u64|u128|i8|i16|i32|i64|i128|f32|f64|int-8|int-16|int-32|int-64|uint-8|uint-16|uint-32|uint-64|float-32|float-64|size-8|size-16|size-32|size-64|bytes|buffer|json|rune|dynamic|unknown|any|never|task|self|name|view|form|term|fate|seed|signal|world|defect|exception|byte-index|rune-index|grapheme-index|utf16-index)$"))
 
 (link_clause "link" @keyword)
 (link_clause name: (identifier) @variable.member)
@@ -173,11 +197,24 @@
 (save_statement "save" @keyword)
 (save_statement target: (identifier) @variable)
 
+(firm_statement "firm" @keyword)
+(firm_statement name: (identifier) @constant)
+
+(flex_statement "flex" @keyword)
+(flex_statement name: (identifier) @variable)
+
+(rest_clause "rest" @keyword)
+(need_clause "need" @keyword)
+(loan_clause "loan" @keyword)
+(fall_clause "fall" @keyword)
+
 (host_statement "host" @keyword)
 (host_statement name: (identifier) @constant)
 
 (bind_clause "bind" @keyword)
 (bind_clause name: (identifier) @variable.member)
+
+(knit_clause "knit" @keyword)
 
 (case_clause "case" @keyword.conditional)
 (case_clause name: (identifier) @constructor)
@@ -185,7 +222,7 @@
 (head_clause "head" @keyword)
 (mark_clause "mark" @keyword.modifier)
 
-; ---- Secondary 4-letter Term keywords at statement & inline clause head ----
+; ---- Secondary Fate keywords at statement & inline clause head ----
 
 (statement
   head: (identifier) @keyword.return
@@ -193,13 +230,17 @@
 
 (statement
   head: (identifier) @keyword
-  (#match? @keyword "^(make|read|call|fall|need|note|boot|lock|loan|name|code|site|beam|slot|tell|lace|zone|skip|base|show|free|rest|stem|seed|role|risk|seek|kink|roll|book|term|tone|tint|mill|twin|list|hash|line|pick|mesh|move|drop|seat|file|meet|cite|calm|melt|hint|fold|ease|bust|cast|hide|mold|tick|well|down|in)$"))
+  (#match? @keyword "^(make|read|call|note|boot|lock|name|code|site|beam|slot|tell|lace|zone|skip|base|free|rest|stem|seed|role|seek|kink|roll|book|plot|algebra|term|tint|mill|twin|list|hash|line|soft|indent|group|join|pad|bytes|span|u8|u16-le|u16-be|u32-le|u32-be|u64-le|u64-be|f32-le|f32-be|f64-le|f64-be|varint|sleb128|align|into|pick|mesh|move|drop|file|meet|cite|draw|lack|calm|melt|hint|fold|unfold|simplify|decide|reflect|linear|ring|field|nonlinear|grind|prove|search|split|contradict|contrapositive|absurd|same|flip|replace|extend|congruent|open|close|try|first|repeat|all|ease|bust|cast|hide|tick|well|down|command|pipe|time|sort|mind|play|unit|in)$"))
 
 (inline_clause
   head: (identifier) @keyword
-  (#match? @keyword "^(make|read|call|fall|need|note|loan|name|code|text|tint|back|role|hold|miss|wait|halt|list|hash|base)$"))
+  (#match? @keyword "^(make|read|call|fall|need|note|loan|name|code|text|tint|back|role|hold|miss|wait|halt|lace|tool|command|list|hash|base|into)$"))
 
 ; ---- Logical operators ----
+
+(statement
+  head: (identifier) @keyword.operator
+  (#match? @keyword.operator "^(and|or|not)$"))
 
 (inline_clause
   head: (identifier) @keyword.operator

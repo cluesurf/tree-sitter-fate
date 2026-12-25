@@ -2,13 +2,12 @@
   "$schema": "https://tree-sitter.github.io/tree-sitter/assets/schemas/config.schema.json",
   "grammars": [
     {
-      "name": "term",
-      "camelcase": "Term",
-      "title": "Term",
-      "scope": "source.term",
+      "name": "fate",
+      "camelcase": "Fate",
+      "title": "Fate",
+      "scope": "source.fate",
       "file-types": [
-        "term",
-        "tree"
+        "fate"
       ],
       "highlights": "queries/highlights.scm",
       "indents": "queries/indents.scm",
@@ -16,28 +15,27 @@
       "folds": "queries/folds.scm",
       "injections": "queries/injections.scm",
       "tags": "queries/tags.scm",
-      "injection-regex": "^(term|tree)$"
+      "injection-regex": "^fate$"
     }
   ],
   "metadata": {
     "version": "0.1.0",
     "license": "Apache-2.0",
-    "description": "Tree-sitter grammar for the Term (.term and .tree) programming language",
+    "description": "Tree-sitter grammar for the Fate (.fate) programming language",
     "authors": [
       {
         "name": "ClueSurf",
-        "email": "desk@term.surf",
-        "url": "https://term.surf"
+        "url": "https://fate.surf"
       }
     ],
     "links": {
-      "repository": "https://github.com/cluesurf/tree-sitter-term"
+      "repository": "https://github.com/cluesurf/tree-sitter-fate"
     }
   },
   "bindings": {
     "c": true,
     "go": false,
-    "node": false,
+    "node": true,
     "python": false,
     "rust": true,
     "swift": false

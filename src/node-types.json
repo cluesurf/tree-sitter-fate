@@ -31,6 +31,10 @@
           "named": true
         },
         {
+          "type": "fall_clause",
+          "named": true
+        },
+        {
           "type": "grammar_literal",
           "named": true
         },
@@ -59,6 +63,10 @@
           "named": true
         },
         {
+          "type": "loan_clause",
+          "named": true
+        },
+        {
           "type": "mark_clause",
           "named": true
         },
@@ -71,6 +79,10 @@
           "named": true
         },
         {
+          "type": "need_clause",
+          "named": true
+        },
+        {
           "type": "number_literal",
           "named": true
         },
@@ -80,6 +92,10 @@
         },
         {
           "type": "path_expression",
+          "named": true
+        },
+        {
+          "type": "rest_clause",
           "named": true
         },
         {
@@ -192,6 +208,10 @@
           "named": true
         },
         {
+          "type": "fall_clause",
+          "named": true
+        },
+        {
           "type": "grammar_literal",
           "named": true
         },
@@ -220,6 +240,10 @@
           "named": true
         },
         {
+          "type": "loan_clause",
+          "named": true
+        },
+        {
           "type": "mark_clause",
           "named": true
         },
@@ -232,6 +256,10 @@
           "named": true
         },
         {
+          "type": "need_clause",
+          "named": true
+        },
+        {
           "type": "number_literal",
           "named": true
         },
@@ -241,6 +269,10 @@
         },
         {
           "type": "path_expression",
+          "named": true
+        },
+        {
+          "type": "rest_clause",
           "named": true
         },
         {
@@ -296,6 +328,10 @@
           "named": true
         },
         {
+          "type": "fall_clause",
+          "named": true
+        },
+        {
           "type": "inline_clause",
           "named": true
         },
@@ -308,7 +344,19 @@
           "named": true
         },
         {
+          "type": "loan_clause",
+          "named": true
+        },
+        {
           "type": "mark_clause",
+          "named": true
+        },
+        {
+          "type": "need_clause",
+          "named": true
+        },
+        {
+          "type": "rest_clause",
           "named": true
         }
       ]
@@ -364,6 +412,10 @@
           "named": true
         },
         {
+          "type": "fall_clause",
+          "named": true
+        },
+        {
           "type": "inline_clause",
           "named": true
         },
@@ -376,7 +428,19 @@
           "named": true
         },
         {
+          "type": "loan_clause",
+          "named": true
+        },
+        {
           "type": "mark_clause",
+          "named": true
+        },
+        {
+          "type": "need_clause",
+          "named": true
+        },
+        {
+          "type": "rest_clause",
           "named": true
         }
       ]
@@ -384,6 +448,1808 @@
   },
   {
     "type": "bind_clause",
+    "named": true,
+    "fields": {
+      "body": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "block",
+            "named": true
+          }
+        ]
+      },
+      "name": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "boolean_literal",
+            "named": true
+          },
+          {
+            "type": "call_expression",
+            "named": true
+          },
+          {
+            "type": "grammar_literal",
+            "named": true
+          },
+          {
+            "type": "identifier",
+            "named": true
+          },
+          {
+            "type": "interpolated_identifier",
+            "named": true
+          },
+          {
+            "type": "interpolation",
+            "named": true
+          },
+          {
+            "type": "math_literal",
+            "named": true
+          },
+          {
+            "type": "member_expression",
+            "named": true
+          },
+          {
+            "type": "number_literal",
+            "named": true
+          },
+          {
+            "type": "parenthesized_expression",
+            "named": true
+          },
+          {
+            "type": "path_expression",
+            "named": true
+          },
+          {
+            "type": "rune_literal",
+            "named": true
+          },
+          {
+            "type": "text_literal",
+            "named": true
+          }
+        ]
+      },
+      "value": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "bind_clause",
+            "named": true
+          },
+          {
+            "type": "fall_clause",
+            "named": true
+          },
+          {
+            "type": "inline_clause",
+            "named": true
+          },
+          {
+            "type": "inline_expression",
+            "named": true
+          },
+          {
+            "type": "like_clause",
+            "named": true
+          },
+          {
+            "type": "loan_clause",
+            "named": true
+          },
+          {
+            "type": "mark_clause",
+            "named": true
+          },
+          {
+            "type": "need_clause",
+            "named": true
+          },
+          {
+            "type": "rest_clause",
+            "named": true
+          }
+        ]
+      }
+    },
+    "children": {
+      "multiple": true,
+      "required": false,
+      "types": [
+        {
+          "type": "bind_clause",
+          "named": true
+        },
+        {
+          "type": "boolean_literal",
+          "named": true
+        },
+        {
+          "type": "call_expression",
+          "named": true
+        },
+        {
+          "type": "fall_clause",
+          "named": true
+        },
+        {
+          "type": "grammar_literal",
+          "named": true
+        },
+        {
+          "type": "identifier",
+          "named": true
+        },
+        {
+          "type": "inline_clause",
+          "named": true
+        },
+        {
+          "type": "inline_expression",
+          "named": true
+        },
+        {
+          "type": "interpolated_identifier",
+          "named": true
+        },
+        {
+          "type": "interpolation",
+          "named": true
+        },
+        {
+          "type": "like_clause",
+          "named": true
+        },
+        {
+          "type": "loan_clause",
+          "named": true
+        },
+        {
+          "type": "mark_clause",
+          "named": true
+        },
+        {
+          "type": "math_literal",
+          "named": true
+        },
+        {
+          "type": "member_expression",
+          "named": true
+        },
+        {
+          "type": "need_clause",
+          "named": true
+        },
+        {
+          "type": "number_literal",
+          "named": true
+        },
+        {
+          "type": "parenthesized_expression",
+          "named": true
+        },
+        {
+          "type": "path_expression",
+          "named": true
+        },
+        {
+          "type": "rest_clause",
+          "named": true
+        },
+        {
+          "type": "rune_literal",
+          "named": true
+        },
+        {
+          "type": "text_literal",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "block",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": true,
+      "types": [
+        {
+          "type": "allow_clause",
+          "named": true
+        },
+        {
+          "type": "back_statement",
+          "named": true
+        },
+        {
+          "type": "band_declaration",
+          "named": true
+        },
+        {
+          "type": "bear_statement",
+          "named": true
+        },
+        {
+          "type": "bind_clause",
+          "named": true
+        },
+        {
+          "type": "case_clause",
+          "named": true
+        },
+        {
+          "type": "deck_declaration",
+          "named": true
+        },
+        {
+          "type": "dock_declaration",
+          "named": true
+        },
+        {
+          "type": "face_declaration",
+          "named": true
+        },
+        {
+          "type": "fact_declaration",
+          "named": true
+        },
+        {
+          "type": "fall_clause",
+          "named": true
+        },
+        {
+          "type": "find_statement",
+          "named": true
+        },
+        {
+          "type": "firm_statement",
+          "named": true
+        },
+        {
+          "type": "flex_statement",
+          "named": true
+        },
+        {
+          "type": "flow_declaration",
+          "named": true
+        },
+        {
+          "type": "fork_statement",
+          "named": true
+        },
+        {
+          "type": "form_declaration",
+          "named": true
+        },
+        {
+          "type": "fuse_statement",
+          "named": true
+        },
+        {
+          "type": "grammar_literal",
+          "named": true
+        },
+        {
+          "type": "halt_statement",
+          "named": true
+        },
+        {
+          "type": "have_clause",
+          "named": true
+        },
+        {
+          "type": "head_clause",
+          "named": true
+        },
+        {
+          "type": "hold_statement",
+          "named": true
+        },
+        {
+          "type": "hook_declaration",
+          "named": true
+        },
+        {
+          "type": "host_statement",
+          "named": true
+        },
+        {
+          "type": "knit_clause",
+          "named": true
+        },
+        {
+          "type": "lace_declaration",
+          "named": true
+        },
+        {
+          "type": "land_clause",
+          "named": true
+        },
+        {
+          "type": "lead_clause",
+          "named": true
+        },
+        {
+          "type": "like_clause",
+          "named": true
+        },
+        {
+          "type": "link_clause",
+          "named": true
+        },
+        {
+          "type": "load_statement",
+          "named": true
+        },
+        {
+          "type": "loan_clause",
+          "named": true
+        },
+        {
+          "type": "look_declaration",
+          "named": true
+        },
+        {
+          "type": "mark_clause",
+          "named": true
+        },
+        {
+          "type": "mask_declaration",
+          "named": true
+        },
+        {
+          "type": "mine_declaration",
+          "named": true
+        },
+        {
+          "type": "mint_declaration",
+          "named": true
+        },
+        {
+          "type": "miss_statement",
+          "named": true
+        },
+        {
+          "type": "mold_declaration",
+          "named": true
+        },
+        {
+          "type": "must_clause",
+          "named": true
+        },
+        {
+          "type": "need_clause",
+          "named": true
+        },
+        {
+          "type": "rest_clause",
+          "named": true
+        },
+        {
+          "type": "risk_statement",
+          "named": true
+        },
+        {
+          "type": "rule_declaration",
+          "named": true
+        },
+        {
+          "type": "sandbox_declaration",
+          "named": true
+        },
+        {
+          "type": "save_statement",
+          "named": true
+        },
+        {
+          "type": "seat_clause",
+          "named": true
+        },
+        {
+          "type": "show_statement",
+          "named": true
+        },
+        {
+          "type": "sift_statement",
+          "named": true
+        },
+        {
+          "type": "statement",
+          "named": true
+        },
+        {
+          "type": "step_statement",
+          "named": true
+        },
+        {
+          "type": "suit_declaration",
+          "named": true
+        },
+        {
+          "type": "take_clause",
+          "named": true
+        },
+        {
+          "type": "task_declaration",
+          "named": true
+        },
+        {
+          "type": "test_declaration",
+          "named": true
+        },
+        {
+          "type": "tone_declaration",
+          "named": true
+        },
+        {
+          "type": "tool_statement",
+          "named": true
+        },
+        {
+          "type": "tree_declaration",
+          "named": true
+        },
+        {
+          "type": "view_declaration",
+          "named": true
+        },
+        {
+          "type": "wait_statement",
+          "named": true
+        },
+        {
+          "type": "walk_statement",
+          "named": true
+        },
+        {
+          "type": "want_statement",
+          "named": true
+        },
+        {
+          "type": "wear_declaration",
+          "named": true
+        },
+        {
+          "type": "work_declaration",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "boolean_literal",
+    "named": true,
+    "fields": {}
+  },
+  {
+    "type": "call_expression",
+    "named": true,
+    "fields": {
+      "arguments": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "argument_list",
+            "named": true
+          }
+        ]
+      },
+      "function": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "call_expression",
+            "named": true
+          },
+          {
+            "type": "identifier",
+            "named": true
+          },
+          {
+            "type": "interpolated_identifier",
+            "named": true
+          },
+          {
+            "type": "member_expression",
+            "named": true
+          }
+        ]
+      }
+    }
+  },
+  {
+    "type": "case_clause",
+    "named": true,
+    "fields": {
+      "body": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "block",
+            "named": true
+          }
+        ]
+      },
+      "name": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "boolean_literal",
+            "named": true
+          },
+          {
+            "type": "call_expression",
+            "named": true
+          },
+          {
+            "type": "grammar_literal",
+            "named": true
+          },
+          {
+            "type": "identifier",
+            "named": true
+          },
+          {
+            "type": "interpolated_identifier",
+            "named": true
+          },
+          {
+            "type": "interpolation",
+            "named": true
+          },
+          {
+            "type": "math_literal",
+            "named": true
+          },
+          {
+            "type": "member_expression",
+            "named": true
+          },
+          {
+            "type": "number_literal",
+            "named": true
+          },
+          {
+            "type": "parenthesized_expression",
+            "named": true
+          },
+          {
+            "type": "path_expression",
+            "named": true
+          },
+          {
+            "type": "rune_literal",
+            "named": true
+          },
+          {
+            "type": "text_literal",
+            "named": true
+          }
+        ]
+      }
+    },
+    "children": {
+      "multiple": true,
+      "required": false,
+      "types": [
+        {
+          "type": "bind_clause",
+          "named": true
+        },
+        {
+          "type": "boolean_literal",
+          "named": true
+        },
+        {
+          "type": "call_expression",
+          "named": true
+        },
+        {
+          "type": "fall_clause",
+          "named": true
+        },
+        {
+          "type": "grammar_literal",
+          "named": true
+        },
+        {
+          "type": "identifier",
+          "named": true
+        },
+        {
+          "type": "inline_clause",
+          "named": true
+        },
+        {
+          "type": "inline_expression",
+          "named": true
+        },
+        {
+          "type": "interpolated_identifier",
+          "named": true
+        },
+        {
+          "type": "interpolation",
+          "named": true
+        },
+        {
+          "type": "like_clause",
+          "named": true
+        },
+        {
+          "type": "loan_clause",
+          "named": true
+        },
+        {
+          "type": "mark_clause",
+          "named": true
+        },
+        {
+          "type": "math_literal",
+          "named": true
+        },
+        {
+          "type": "member_expression",
+          "named": true
+        },
+        {
+          "type": "need_clause",
+          "named": true
+        },
+        {
+          "type": "number_literal",
+          "named": true
+        },
+        {
+          "type": "parenthesized_expression",
+          "named": true
+        },
+        {
+          "type": "path_expression",
+          "named": true
+        },
+        {
+          "type": "rest_clause",
+          "named": true
+        },
+        {
+          "type": "rune_literal",
+          "named": true
+        },
+        {
+          "type": "text_literal",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "deck_declaration",
+    "named": true,
+    "fields": {
+      "body": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "block",
+            "named": true
+          }
+        ]
+      },
+      "name": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "identifier",
+            "named": true
+          },
+          {
+            "type": "interpolated_identifier",
+            "named": true
+          },
+          {
+            "type": "interpolation",
+            "named": true
+          },
+          {
+            "type": "path_expression",
+            "named": true
+          }
+        ]
+      }
+    },
+    "children": {
+      "multiple": true,
+      "required": false,
+      "types": [
+        {
+          "type": "bind_clause",
+          "named": true
+        },
+        {
+          "type": "fall_clause",
+          "named": true
+        },
+        {
+          "type": "inline_clause",
+          "named": true
+        },
+        {
+          "type": "inline_expression",
+          "named": true
+        },
+        {
+          "type": "like_clause",
+          "named": true
+        },
+        {
+          "type": "loan_clause",
+          "named": true
+        },
+        {
+          "type": "mark_clause",
+          "named": true
+        },
+        {
+          "type": "need_clause",
+          "named": true
+        },
+        {
+          "type": "rest_clause",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "dock_declaration",
+    "named": true,
+    "fields": {
+      "body": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "block",
+            "named": true
+          }
+        ]
+      },
+      "path": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "identifier",
+            "named": true
+          },
+          {
+            "type": "interpolated_identifier",
+            "named": true
+          },
+          {
+            "type": "interpolation",
+            "named": true
+          },
+          {
+            "type": "path_expression",
+            "named": true
+          },
+          {
+            "type": "text_literal",
+            "named": true
+          }
+        ]
+      }
+    },
+    "children": {
+      "multiple": true,
+      "required": false,
+      "types": [
+        {
+          "type": "bind_clause",
+          "named": true
+        },
+        {
+          "type": "fall_clause",
+          "named": true
+        },
+        {
+          "type": "inline_clause",
+          "named": true
+        },
+        {
+          "type": "inline_expression",
+          "named": true
+        },
+        {
+          "type": "like_clause",
+          "named": true
+        },
+        {
+          "type": "loan_clause",
+          "named": true
+        },
+        {
+          "type": "mark_clause",
+          "named": true
+        },
+        {
+          "type": "need_clause",
+          "named": true
+        },
+        {
+          "type": "rest_clause",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "face_declaration",
+    "named": true,
+    "fields": {
+      "body": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "block",
+            "named": true
+          }
+        ]
+      },
+      "name": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "identifier",
+            "named": true
+          },
+          {
+            "type": "interpolated_identifier",
+            "named": true
+          },
+          {
+            "type": "interpolation",
+            "named": true
+          }
+        ]
+      }
+    },
+    "children": {
+      "multiple": true,
+      "required": false,
+      "types": [
+        {
+          "type": "bind_clause",
+          "named": true
+        },
+        {
+          "type": "fall_clause",
+          "named": true
+        },
+        {
+          "type": "inline_clause",
+          "named": true
+        },
+        {
+          "type": "inline_expression",
+          "named": true
+        },
+        {
+          "type": "like_clause",
+          "named": true
+        },
+        {
+          "type": "loan_clause",
+          "named": true
+        },
+        {
+          "type": "mark_clause",
+          "named": true
+        },
+        {
+          "type": "need_clause",
+          "named": true
+        },
+        {
+          "type": "rest_clause",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "fact_declaration",
+    "named": true,
+    "fields": {
+      "body": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "block",
+            "named": true
+          }
+        ]
+      },
+      "name": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "grammar_literal",
+            "named": true
+          },
+          {
+            "type": "identifier",
+            "named": true
+          },
+          {
+            "type": "interpolated_identifier",
+            "named": true
+          },
+          {
+            "type": "interpolation",
+            "named": true
+          },
+          {
+            "type": "text_literal",
+            "named": true
+          }
+        ]
+      }
+    },
+    "children": {
+      "multiple": true,
+      "required": false,
+      "types": [
+        {
+          "type": "bind_clause",
+          "named": true
+        },
+        {
+          "type": "fall_clause",
+          "named": true
+        },
+        {
+          "type": "inline_clause",
+          "named": true
+        },
+        {
+          "type": "inline_expression",
+          "named": true
+        },
+        {
+          "type": "like_clause",
+          "named": true
+        },
+        {
+          "type": "loan_clause",
+          "named": true
+        },
+        {
+          "type": "mark_clause",
+          "named": true
+        },
+        {
+          "type": "need_clause",
+          "named": true
+        },
+        {
+          "type": "rest_clause",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "fall_clause",
+    "named": true,
+    "fields": {
+      "body": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "block",
+            "named": true
+          }
+        ]
+      }
+    },
+    "children": {
+      "multiple": true,
+      "required": false,
+      "types": [
+        {
+          "type": "bind_clause",
+          "named": true
+        },
+        {
+          "type": "boolean_literal",
+          "named": true
+        },
+        {
+          "type": "call_expression",
+          "named": true
+        },
+        {
+          "type": "fall_clause",
+          "named": true
+        },
+        {
+          "type": "grammar_literal",
+          "named": true
+        },
+        {
+          "type": "identifier",
+          "named": true
+        },
+        {
+          "type": "inline_clause",
+          "named": true
+        },
+        {
+          "type": "inline_expression",
+          "named": true
+        },
+        {
+          "type": "interpolated_identifier",
+          "named": true
+        },
+        {
+          "type": "interpolation",
+          "named": true
+        },
+        {
+          "type": "like_clause",
+          "named": true
+        },
+        {
+          "type": "loan_clause",
+          "named": true
+        },
+        {
+          "type": "mark_clause",
+          "named": true
+        },
+        {
+          "type": "math_literal",
+          "named": true
+        },
+        {
+          "type": "member_expression",
+          "named": true
+        },
+        {
+          "type": "need_clause",
+          "named": true
+        },
+        {
+          "type": "number_literal",
+          "named": true
+        },
+        {
+          "type": "parenthesized_expression",
+          "named": true
+        },
+        {
+          "type": "path_expression",
+          "named": true
+        },
+        {
+          "type": "rest_clause",
+          "named": true
+        },
+        {
+          "type": "rune_literal",
+          "named": true
+        },
+        {
+          "type": "text_literal",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "find_statement",
+    "named": true,
+    "fields": {
+      "body": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "block",
+            "named": true
+          }
+        ]
+      },
+      "kind": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "identifier",
+            "named": true
+          }
+        ]
+      },
+      "name": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "boolean_literal",
+            "named": true
+          },
+          {
+            "type": "call_expression",
+            "named": true
+          },
+          {
+            "type": "grammar_literal",
+            "named": true
+          },
+          {
+            "type": "identifier",
+            "named": true
+          },
+          {
+            "type": "interpolated_identifier",
+            "named": true
+          },
+          {
+            "type": "interpolation",
+            "named": true
+          },
+          {
+            "type": "math_literal",
+            "named": true
+          },
+          {
+            "type": "member_expression",
+            "named": true
+          },
+          {
+            "type": "number_literal",
+            "named": true
+          },
+          {
+            "type": "parenthesized_expression",
+            "named": true
+          },
+          {
+            "type": "path_expression",
+            "named": true
+          },
+          {
+            "type": "rune_literal",
+            "named": true
+          },
+          {
+            "type": "text_literal",
+            "named": true
+          }
+        ]
+      }
+    },
+    "children": {
+      "multiple": true,
+      "required": false,
+      "types": [
+        {
+          "type": "bind_clause",
+          "named": true
+        },
+        {
+          "type": "boolean_literal",
+          "named": true
+        },
+        {
+          "type": "call_expression",
+          "named": true
+        },
+        {
+          "type": "fall_clause",
+          "named": true
+        },
+        {
+          "type": "grammar_literal",
+          "named": true
+        },
+        {
+          "type": "identifier",
+          "named": true
+        },
+        {
+          "type": "inline_clause",
+          "named": true
+        },
+        {
+          "type": "inline_expression",
+          "named": true
+        },
+        {
+          "type": "interpolated_identifier",
+          "named": true
+        },
+        {
+          "type": "interpolation",
+          "named": true
+        },
+        {
+          "type": "like_clause",
+          "named": true
+        },
+        {
+          "type": "loan_clause",
+          "named": true
+        },
+        {
+          "type": "mark_clause",
+          "named": true
+        },
+        {
+          "type": "math_literal",
+          "named": true
+        },
+        {
+          "type": "member_expression",
+          "named": true
+        },
+        {
+          "type": "need_clause",
+          "named": true
+        },
+        {
+          "type": "number_literal",
+          "named": true
+        },
+        {
+          "type": "parenthesized_expression",
+          "named": true
+        },
+        {
+          "type": "path_expression",
+          "named": true
+        },
+        {
+          "type": "rest_clause",
+          "named": true
+        },
+        {
+          "type": "rune_literal",
+          "named": true
+        },
+        {
+          "type": "text_literal",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "firm_statement",
+    "named": true,
+    "fields": {
+      "body": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "block",
+            "named": true
+          }
+        ]
+      },
+      "name": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "identifier",
+            "named": true
+          },
+          {
+            "type": "interpolated_identifier",
+            "named": true
+          },
+          {
+            "type": "interpolation",
+            "named": true
+          }
+        ]
+      },
+      "value": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "bind_clause",
+            "named": true
+          },
+          {
+            "type": "fall_clause",
+            "named": true
+          },
+          {
+            "type": "inline_clause",
+            "named": true
+          },
+          {
+            "type": "inline_expression",
+            "named": true
+          },
+          {
+            "type": "like_clause",
+            "named": true
+          },
+          {
+            "type": "loan_clause",
+            "named": true
+          },
+          {
+            "type": "mark_clause",
+            "named": true
+          },
+          {
+            "type": "need_clause",
+            "named": true
+          },
+          {
+            "type": "rest_clause",
+            "named": true
+          }
+        ]
+      }
+    },
+    "children": {
+      "multiple": true,
+      "required": false,
+      "types": [
+        {
+          "type": "bind_clause",
+          "named": true
+        },
+        {
+          "type": "fall_clause",
+          "named": true
+        },
+        {
+          "type": "inline_clause",
+          "named": true
+        },
+        {
+          "type": "inline_expression",
+          "named": true
+        },
+        {
+          "type": "like_clause",
+          "named": true
+        },
+        {
+          "type": "loan_clause",
+          "named": true
+        },
+        {
+          "type": "mark_clause",
+          "named": true
+        },
+        {
+          "type": "need_clause",
+          "named": true
+        },
+        {
+          "type": "rest_clause",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "flex_statement",
+    "named": true,
+    "fields": {
+      "body": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "block",
+            "named": true
+          }
+        ]
+      },
+      "name": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "identifier",
+            "named": true
+          },
+          {
+            "type": "interpolated_identifier",
+            "named": true
+          },
+          {
+            "type": "interpolation",
+            "named": true
+          }
+        ]
+      },
+      "value": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "bind_clause",
+            "named": true
+          },
+          {
+            "type": "fall_clause",
+            "named": true
+          },
+          {
+            "type": "inline_clause",
+            "named": true
+          },
+          {
+            "type": "inline_expression",
+            "named": true
+          },
+          {
+            "type": "like_clause",
+            "named": true
+          },
+          {
+            "type": "loan_clause",
+            "named": true
+          },
+          {
+            "type": "mark_clause",
+            "named": true
+          },
+          {
+            "type": "need_clause",
+            "named": true
+          },
+          {
+            "type": "rest_clause",
+            "named": true
+          }
+        ]
+      }
+    },
+    "children": {
+      "multiple": true,
+      "required": false,
+      "types": [
+        {
+          "type": "bind_clause",
+          "named": true
+        },
+        {
+          "type": "fall_clause",
+          "named": true
+        },
+        {
+          "type": "inline_clause",
+          "named": true
+        },
+        {
+          "type": "inline_expression",
+          "named": true
+        },
+        {
+          "type": "like_clause",
+          "named": true
+        },
+        {
+          "type": "loan_clause",
+          "named": true
+        },
+        {
+          "type": "mark_clause",
+          "named": true
+        },
+        {
+          "type": "need_clause",
+          "named": true
+        },
+        {
+          "type": "rest_clause",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "flow_declaration",
+    "named": true,
+    "fields": {
+      "body": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "block",
+            "named": true
+          }
+        ]
+      },
+      "name": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "identifier",
+            "named": true
+          },
+          {
+            "type": "interpolated_identifier",
+            "named": true
+          },
+          {
+            "type": "interpolation",
+            "named": true
+          }
+        ]
+      }
+    },
+    "children": {
+      "multiple": true,
+      "required": false,
+      "types": [
+        {
+          "type": "bind_clause",
+          "named": true
+        },
+        {
+          "type": "fall_clause",
+          "named": true
+        },
+        {
+          "type": "inline_clause",
+          "named": true
+        },
+        {
+          "type": "inline_expression",
+          "named": true
+        },
+        {
+          "type": "like_clause",
+          "named": true
+        },
+        {
+          "type": "loan_clause",
+          "named": true
+        },
+        {
+          "type": "mark_clause",
+          "named": true
+        },
+        {
+          "type": "need_clause",
+          "named": true
+        },
+        {
+          "type": "rest_clause",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "fork_statement",
+    "named": true,
+    "fields": {
+      "body": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "block",
+            "named": true
+          }
+        ]
+      }
+    },
+    "children": {
+      "multiple": true,
+      "required": false,
+      "types": [
+        {
+          "type": "bind_clause",
+          "named": true
+        },
+        {
+          "type": "boolean_literal",
+          "named": true
+        },
+        {
+          "type": "call_expression",
+          "named": true
+        },
+        {
+          "type": "fall_clause",
+          "named": true
+        },
+        {
+          "type": "grammar_literal",
+          "named": true
+        },
+        {
+          "type": "identifier",
+          "named": true
+        },
+        {
+          "type": "inline_clause",
+          "named": true
+        },
+        {
+          "type": "inline_expression",
+          "named": true
+        },
+        {
+          "type": "interpolated_identifier",
+          "named": true
+        },
+        {
+          "type": "interpolation",
+          "named": true
+        },
+        {
+          "type": "like_clause",
+          "named": true
+        },
+        {
+          "type": "loan_clause",
+          "named": true
+        },
+        {
+          "type": "mark_clause",
+          "named": true
+        },
+        {
+          "type": "math_literal",
+          "named": true
+        },
+        {
+          "type": "member_expression",
+          "named": true
+        },
+        {
+          "type": "need_clause",
+          "named": true
+        },
+        {
+          "type": "number_literal",
+          "named": true
+        },
+        {
+          "type": "parenthesized_expression",
+          "named": true
+        },
+        {
+          "type": "path_expression",
+          "named": true
+        },
+        {
+          "type": "rest_clause",
+          "named": true
+        },
+        {
+          "type": "rune_literal",
+          "named": true
+        },
+        {
+          "type": "text_literal",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "form_declaration",
+    "named": true,
+    "fields": {
+      "body": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "block",
+            "named": true
+          }
+        ]
+      },
+      "name": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "identifier",
+            "named": true
+          },
+          {
+            "type": "interpolated_identifier",
+            "named": true
+          },
+          {
+            "type": "interpolation",
+            "named": true
+          }
+        ]
+      }
+    },
+    "children": {
+      "multiple": true,
+      "required": false,
+      "types": [
+        {
+          "type": "bind_clause",
+          "named": true
+        },
+        {
+          "type": "fall_clause",
+          "named": true
+        },
+        {
+          "type": "inline_clause",
+          "named": true
+        },
+        {
+          "type": "inline_expression",
+          "named": true
+        },
+        {
+          "type": "like_clause",
+          "named": true
+        },
+        {
+          "type": "loan_clause",
+          "named": true
+        },
+        {
+          "type": "mark_clause",
+          "named": true
+        },
+        {
+          "type": "need_clause",
+          "named": true
+        },
+        {
+          "type": "rest_clause",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "fuse_statement",
     "named": true,
     "fields": {
       "body": {
@@ -453,32 +2319,6 @@
             "named": true
           }
         ]
-      },
-      "value": {
-        "multiple": false,
-        "required": false,
-        "types": [
-          {
-            "type": "bind_clause",
-            "named": true
-          },
-          {
-            "type": "inline_clause",
-            "named": true
-          },
-          {
-            "type": "inline_expression",
-            "named": true
-          },
-          {
-            "type": "like_clause",
-            "named": true
-          },
-          {
-            "type": "mark_clause",
-            "named": true
-          }
-        ]
       }
     },
     "children": {
@@ -495,6 +2335,10 @@
         },
         {
           "type": "call_expression",
+          "named": true
+        },
+        {
+          "type": "fall_clause",
           "named": true
         },
         {
@@ -526,729 +2370,7 @@
           "named": true
         },
         {
-          "type": "mark_clause",
-          "named": true
-        },
-        {
-          "type": "math_literal",
-          "named": true
-        },
-        {
-          "type": "member_expression",
-          "named": true
-        },
-        {
-          "type": "number_literal",
-          "named": true
-        },
-        {
-          "type": "parenthesized_expression",
-          "named": true
-        },
-        {
-          "type": "path_expression",
-          "named": true
-        },
-        {
-          "type": "rune_literal",
-          "named": true
-        },
-        {
-          "type": "text_literal",
-          "named": true
-        }
-      ]
-    }
-  },
-  {
-    "type": "block",
-    "named": true,
-    "fields": {},
-    "children": {
-      "multiple": true,
-      "required": true,
-      "types": [
-        {
-          "type": "allow_clause",
-          "named": true
-        },
-        {
-          "type": "back_statement",
-          "named": true
-        },
-        {
-          "type": "band_declaration",
-          "named": true
-        },
-        {
-          "type": "bear_statement",
-          "named": true
-        },
-        {
-          "type": "bind_clause",
-          "named": true
-        },
-        {
-          "type": "case_clause",
-          "named": true
-        },
-        {
-          "type": "deck_declaration",
-          "named": true
-        },
-        {
-          "type": "dock_declaration",
-          "named": true
-        },
-        {
-          "type": "face_declaration",
-          "named": true
-        },
-        {
-          "type": "fact_declaration",
-          "named": true
-        },
-        {
-          "type": "find_statement",
-          "named": true
-        },
-        {
-          "type": "fork_statement",
-          "named": true
-        },
-        {
-          "type": "form_declaration",
-          "named": true
-        },
-        {
-          "type": "fuse_statement",
-          "named": true
-        },
-        {
-          "type": "grammar_literal",
-          "named": true
-        },
-        {
-          "type": "halt_statement",
-          "named": true
-        },
-        {
-          "type": "have_clause",
-          "named": true
-        },
-        {
-          "type": "head_clause",
-          "named": true
-        },
-        {
-          "type": "hold_statement",
-          "named": true
-        },
-        {
-          "type": "hook_declaration",
-          "named": true
-        },
-        {
-          "type": "host_statement",
-          "named": true
-        },
-        {
-          "type": "like_clause",
-          "named": true
-        },
-        {
-          "type": "link_clause",
-          "named": true
-        },
-        {
-          "type": "load_statement",
-          "named": true
-        },
-        {
-          "type": "look_declaration",
-          "named": true
-        },
-        {
-          "type": "mark_clause",
-          "named": true
-        },
-        {
-          "type": "mask_declaration",
-          "named": true
-        },
-        {
-          "type": "mine_declaration",
-          "named": true
-        },
-        {
-          "type": "mint_declaration",
-          "named": true
-        },
-        {
-          "type": "miss_statement",
-          "named": true
-        },
-        {
-          "type": "must_clause",
-          "named": true
-        },
-        {
-          "type": "rule_declaration",
-          "named": true
-        },
-        {
-          "type": "sandbox_declaration",
-          "named": true
-        },
-        {
-          "type": "save_statement",
-          "named": true
-        },
-        {
-          "type": "sift_statement",
-          "named": true
-        },
-        {
-          "type": "statement",
-          "named": true
-        },
-        {
-          "type": "suit_declaration",
-          "named": true
-        },
-        {
-          "type": "take_clause",
-          "named": true
-        },
-        {
-          "type": "task_declaration",
-          "named": true
-        },
-        {
-          "type": "test_declaration",
-          "named": true
-        },
-        {
-          "type": "tree_declaration",
-          "named": true
-        },
-        {
-          "type": "view_declaration",
-          "named": true
-        },
-        {
-          "type": "wait_statement",
-          "named": true
-        },
-        {
-          "type": "walk_statement",
-          "named": true
-        },
-        {
-          "type": "want_statement",
-          "named": true
-        },
-        {
-          "type": "wear_declaration",
-          "named": true
-        }
-      ]
-    }
-  },
-  {
-    "type": "boolean_literal",
-    "named": true,
-    "fields": {}
-  },
-  {
-    "type": "call_expression",
-    "named": true,
-    "fields": {
-      "arguments": {
-        "multiple": false,
-        "required": true,
-        "types": [
-          {
-            "type": "argument_list",
-            "named": true
-          }
-        ]
-      },
-      "function": {
-        "multiple": false,
-        "required": true,
-        "types": [
-          {
-            "type": "call_expression",
-            "named": true
-          },
-          {
-            "type": "identifier",
-            "named": true
-          },
-          {
-            "type": "interpolated_identifier",
-            "named": true
-          },
-          {
-            "type": "member_expression",
-            "named": true
-          }
-        ]
-      }
-    }
-  },
-  {
-    "type": "case_clause",
-    "named": true,
-    "fields": {
-      "body": {
-        "multiple": false,
-        "required": false,
-        "types": [
-          {
-            "type": "block",
-            "named": true
-          }
-        ]
-      },
-      "name": {
-        "multiple": false,
-        "required": true,
-        "types": [
-          {
-            "type": "identifier",
-            "named": true
-          },
-          {
-            "type": "interpolated_identifier",
-            "named": true
-          },
-          {
-            "type": "interpolation",
-            "named": true
-          },
-          {
-            "type": "number_literal",
-            "named": true
-          },
-          {
-            "type": "rune_literal",
-            "named": true
-          },
-          {
-            "type": "text_literal",
-            "named": true
-          }
-        ]
-      }
-    },
-    "children": {
-      "multiple": true,
-      "required": false,
-      "types": [
-        {
-          "type": "bind_clause",
-          "named": true
-        },
-        {
-          "type": "inline_clause",
-          "named": true
-        },
-        {
-          "type": "inline_expression",
-          "named": true
-        },
-        {
-          "type": "like_clause",
-          "named": true
-        },
-        {
-          "type": "mark_clause",
-          "named": true
-        }
-      ]
-    }
-  },
-  {
-    "type": "deck_declaration",
-    "named": true,
-    "fields": {
-      "body": {
-        "multiple": false,
-        "required": false,
-        "types": [
-          {
-            "type": "block",
-            "named": true
-          }
-        ]
-      },
-      "name": {
-        "multiple": false,
-        "required": true,
-        "types": [
-          {
-            "type": "identifier",
-            "named": true
-          },
-          {
-            "type": "interpolated_identifier",
-            "named": true
-          },
-          {
-            "type": "interpolation",
-            "named": true
-          }
-        ]
-      }
-    },
-    "children": {
-      "multiple": true,
-      "required": false,
-      "types": [
-        {
-          "type": "bind_clause",
-          "named": true
-        },
-        {
-          "type": "inline_clause",
-          "named": true
-        },
-        {
-          "type": "inline_expression",
-          "named": true
-        },
-        {
-          "type": "like_clause",
-          "named": true
-        },
-        {
-          "type": "mark_clause",
-          "named": true
-        }
-      ]
-    }
-  },
-  {
-    "type": "dock_declaration",
-    "named": true,
-    "fields": {
-      "body": {
-        "multiple": false,
-        "required": false,
-        "types": [
-          {
-            "type": "block",
-            "named": true
-          }
-        ]
-      },
-      "path": {
-        "multiple": false,
-        "required": true,
-        "types": [
-          {
-            "type": "identifier",
-            "named": true
-          },
-          {
-            "type": "interpolated_identifier",
-            "named": true
-          },
-          {
-            "type": "interpolation",
-            "named": true
-          },
-          {
-            "type": "path_expression",
-            "named": true
-          }
-        ]
-      }
-    },
-    "children": {
-      "multiple": true,
-      "required": false,
-      "types": [
-        {
-          "type": "bind_clause",
-          "named": true
-        },
-        {
-          "type": "inline_clause",
-          "named": true
-        },
-        {
-          "type": "inline_expression",
-          "named": true
-        },
-        {
-          "type": "like_clause",
-          "named": true
-        },
-        {
-          "type": "mark_clause",
-          "named": true
-        }
-      ]
-    }
-  },
-  {
-    "type": "face_declaration",
-    "named": true,
-    "fields": {
-      "body": {
-        "multiple": false,
-        "required": false,
-        "types": [
-          {
-            "type": "block",
-            "named": true
-          }
-        ]
-      },
-      "name": {
-        "multiple": false,
-        "required": true,
-        "types": [
-          {
-            "type": "identifier",
-            "named": true
-          },
-          {
-            "type": "interpolated_identifier",
-            "named": true
-          },
-          {
-            "type": "interpolation",
-            "named": true
-          }
-        ]
-      }
-    },
-    "children": {
-      "multiple": true,
-      "required": false,
-      "types": [
-        {
-          "type": "bind_clause",
-          "named": true
-        },
-        {
-          "type": "inline_clause",
-          "named": true
-        },
-        {
-          "type": "inline_expression",
-          "named": true
-        },
-        {
-          "type": "like_clause",
-          "named": true
-        },
-        {
-          "type": "mark_clause",
-          "named": true
-        }
-      ]
-    }
-  },
-  {
-    "type": "fact_declaration",
-    "named": true,
-    "fields": {
-      "body": {
-        "multiple": false,
-        "required": false,
-        "types": [
-          {
-            "type": "block",
-            "named": true
-          }
-        ]
-      },
-      "name": {
-        "multiple": false,
-        "required": true,
-        "types": [
-          {
-            "type": "grammar_literal",
-            "named": true
-          },
-          {
-            "type": "identifier",
-            "named": true
-          },
-          {
-            "type": "interpolated_identifier",
-            "named": true
-          },
-          {
-            "type": "interpolation",
-            "named": true
-          },
-          {
-            "type": "text_literal",
-            "named": true
-          }
-        ]
-      }
-    },
-    "children": {
-      "multiple": true,
-      "required": false,
-      "types": [
-        {
-          "type": "bind_clause",
-          "named": true
-        },
-        {
-          "type": "inline_clause",
-          "named": true
-        },
-        {
-          "type": "inline_expression",
-          "named": true
-        },
-        {
-          "type": "like_clause",
-          "named": true
-        },
-        {
-          "type": "mark_clause",
-          "named": true
-        }
-      ]
-    }
-  },
-  {
-    "type": "find_statement",
-    "named": true,
-    "fields": {
-      "body": {
-        "multiple": false,
-        "required": false,
-        "types": [
-          {
-            "type": "block",
-            "named": true
-          }
-        ]
-      },
-      "kind": {
-        "multiple": false,
-        "required": false,
-        "types": [
-          {
-            "type": "identifier",
-            "named": true
-          }
-        ]
-      },
-      "name": {
-        "multiple": false,
-        "required": true,
-        "types": [
-          {
-            "type": "identifier",
-            "named": true
-          },
-          {
-            "type": "interpolated_identifier",
-            "named": true
-          },
-          {
-            "type": "interpolation",
-            "named": true
-          }
-        ]
-      }
-    },
-    "children": {
-      "multiple": true,
-      "required": false,
-      "types": [
-        {
-          "type": "bind_clause",
-          "named": true
-        },
-        {
-          "type": "inline_clause",
-          "named": true
-        },
-        {
-          "type": "inline_expression",
-          "named": true
-        },
-        {
-          "type": "like_clause",
-          "named": true
-        },
-        {
-          "type": "mark_clause",
-          "named": true
-        }
-      ]
-    }
-  },
-  {
-    "type": "fork_statement",
-    "named": true,
-    "fields": {
-      "body": {
-        "multiple": false,
-        "required": false,
-        "types": [
-          {
-            "type": "block",
-            "named": true
-          }
-        ]
-      }
-    },
-    "children": {
-      "multiple": true,
-      "required": false,
-      "types": [
-        {
-          "type": "bind_clause",
-          "named": true
-        },
-        {
-          "type": "boolean_literal",
-          "named": true
-        },
-        {
-          "type": "call_expression",
-          "named": true
-        },
-        {
-          "type": "grammar_literal",
-          "named": true
-        },
-        {
-          "type": "identifier",
-          "named": true
-        },
-        {
-          "type": "inline_clause",
-          "named": true
-        },
-        {
-          "type": "inline_expression",
-          "named": true
-        },
-        {
-          "type": "interpolated_identifier",
-          "named": true
-        },
-        {
-          "type": "interpolation",
-          "named": true
-        },
-        {
-          "type": "like_clause",
+          "type": "loan_clause",
           "named": true
         },
         {
@@ -1264,6 +2386,10 @@
           "named": true
         },
         {
+          "type": "need_clause",
+          "named": true
+        },
+        {
           "type": "number_literal",
           "named": true
         },
@@ -1276,131 +2402,15 @@
           "named": true
         },
         {
+          "type": "rest_clause",
+          "named": true
+        },
+        {
           "type": "rune_literal",
           "named": true
         },
         {
           "type": "text_literal",
-          "named": true
-        }
-      ]
-    }
-  },
-  {
-    "type": "form_declaration",
-    "named": true,
-    "fields": {
-      "body": {
-        "multiple": false,
-        "required": false,
-        "types": [
-          {
-            "type": "block",
-            "named": true
-          }
-        ]
-      },
-      "name": {
-        "multiple": false,
-        "required": true,
-        "types": [
-          {
-            "type": "identifier",
-            "named": true
-          },
-          {
-            "type": "interpolated_identifier",
-            "named": true
-          },
-          {
-            "type": "interpolation",
-            "named": true
-          }
-        ]
-      }
-    },
-    "children": {
-      "multiple": true,
-      "required": false,
-      "types": [
-        {
-          "type": "bind_clause",
-          "named": true
-        },
-        {
-          "type": "inline_clause",
-          "named": true
-        },
-        {
-          "type": "inline_expression",
-          "named": true
-        },
-        {
-          "type": "like_clause",
-          "named": true
-        },
-        {
-          "type": "mark_clause",
-          "named": true
-        }
-      ]
-    }
-  },
-  {
-    "type": "fuse_statement",
-    "named": true,
-    "fields": {
-      "body": {
-        "multiple": false,
-        "required": false,
-        "types": [
-          {
-            "type": "block",
-            "named": true
-          }
-        ]
-      },
-      "name": {
-        "multiple": false,
-        "required": true,
-        "types": [
-          {
-            "type": "identifier",
-            "named": true
-          },
-          {
-            "type": "interpolated_identifier",
-            "named": true
-          },
-          {
-            "type": "interpolation",
-            "named": true
-          }
-        ]
-      }
-    },
-    "children": {
-      "multiple": true,
-      "required": false,
-      "types": [
-        {
-          "type": "bind_clause",
-          "named": true
-        },
-        {
-          "type": "inline_clause",
-          "named": true
-        },
-        {
-          "type": "inline_expression",
-          "named": true
-        },
-        {
-          "type": "like_clause",
-          "named": true
-        },
-        {
-          "type": "mark_clause",
           "named": true
         }
       ]
@@ -1414,6 +2424,10 @@
       "multiple": true,
       "required": false,
       "types": [
+        {
+          "type": "_inline_math_content",
+          "named": true
+        },
         {
           "type": "_inline_text_content",
           "named": true
@@ -1503,6 +2517,10 @@
           "named": true
         },
         {
+          "type": "fall_clause",
+          "named": true
+        },
+        {
           "type": "grammar_literal",
           "named": true
         },
@@ -1531,6 +2549,10 @@
           "named": true
         },
         {
+          "type": "loan_clause",
+          "named": true
+        },
+        {
           "type": "mark_clause",
           "named": true
         },
@@ -1543,6 +2565,10 @@
           "named": true
         },
         {
+          "type": "need_clause",
+          "named": true
+        },
+        {
           "type": "number_literal",
           "named": true
         },
@@ -1552,6 +2578,10 @@
         },
         {
           "type": "path_expression",
+          "named": true
+        },
+        {
+          "type": "rest_clause",
           "named": true
         },
         {
@@ -1582,7 +2612,7 @@
     },
     "children": {
       "multiple": true,
-      "required": true,
+      "required": false,
       "types": [
         {
           "type": "bind_clause",
@@ -1594,6 +2624,10 @@
         },
         {
           "type": "call_expression",
+          "named": true
+        },
+        {
+          "type": "fall_clause",
           "named": true
         },
         {
@@ -1625,6 +2659,10 @@
           "named": true
         },
         {
+          "type": "loan_clause",
+          "named": true
+        },
+        {
           "type": "mark_clause",
           "named": true
         },
@@ -1637,6 +2675,10 @@
           "named": true
         },
         {
+          "type": "need_clause",
+          "named": true
+        },
+        {
           "type": "number_literal",
           "named": true
         },
@@ -1646,6 +2688,10 @@
         },
         {
           "type": "path_expression",
+          "named": true
+        },
+        {
+          "type": "rest_clause",
           "named": true
         },
         {
@@ -1691,6 +2737,10 @@
           "named": true
         },
         {
+          "type": "fall_clause",
+          "named": true
+        },
+        {
           "type": "grammar_literal",
           "named": true
         },
@@ -1719,6 +2769,10 @@
           "named": true
         },
         {
+          "type": "loan_clause",
+          "named": true
+        },
+        {
           "type": "mark_clause",
           "named": true
         },
@@ -1731,6 +2785,10 @@
           "named": true
         },
         {
+          "type": "need_clause",
+          "named": true
+        },
+        {
           "type": "number_literal",
           "named": true
         },
@@ -1740,6 +2798,10 @@
         },
         {
           "type": "path_expression",
+          "named": true
+        },
+        {
+          "type": "rest_clause",
           "named": true
         },
         {
@@ -1785,6 +2847,10 @@
           "named": true
         },
         {
+          "type": "fall_clause",
+          "named": true
+        },
+        {
           "type": "grammar_literal",
           "named": true
         },
@@ -1813,6 +2879,10 @@
           "named": true
         },
         {
+          "type": "loan_clause",
+          "named": true
+        },
+        {
           "type": "mark_clause",
           "named": true
         },
@@ -1825,6 +2895,10 @@
           "named": true
         },
         {
+          "type": "need_clause",
+          "named": true
+        },
+        {
           "type": "number_literal",
           "named": true
         },
@@ -1834,6 +2908,10 @@
         },
         {
           "type": "path_expression",
+          "named": true
+        },
+        {
+          "type": "rest_clause",
           "named": true
         },
         {
@@ -1893,6 +2971,26 @@
           "named": true
         },
         {
+          "type": "boolean_literal",
+          "named": true
+        },
+        {
+          "type": "call_expression",
+          "named": true
+        },
+        {
+          "type": "fall_clause",
+          "named": true
+        },
+        {
+          "type": "grammar_literal",
+          "named": true
+        },
+        {
+          "type": "identifier",
+          "named": true
+        },
+        {
           "type": "inline_clause",
           "named": true
         },
@@ -1901,11 +2999,59 @@
           "named": true
         },
         {
+          "type": "interpolated_identifier",
+          "named": true
+        },
+        {
+          "type": "interpolation",
+          "named": true
+        },
+        {
           "type": "like_clause",
           "named": true
         },
         {
+          "type": "loan_clause",
+          "named": true
+        },
+        {
           "type": "mark_clause",
+          "named": true
+        },
+        {
+          "type": "math_literal",
+          "named": true
+        },
+        {
+          "type": "member_expression",
+          "named": true
+        },
+        {
+          "type": "need_clause",
+          "named": true
+        },
+        {
+          "type": "number_literal",
+          "named": true
+        },
+        {
+          "type": "parenthesized_expression",
+          "named": true
+        },
+        {
+          "type": "path_expression",
+          "named": true
+        },
+        {
+          "type": "rest_clause",
+          "named": true
+        },
+        {
+          "type": "rune_literal",
+          "named": true
+        },
+        {
+          "type": "text_literal",
           "named": true
         }
       ]
@@ -1940,6 +3086,10 @@
           {
             "type": "interpolation",
             "named": true
+          },
+          {
+            "type": "text_literal",
+            "named": true
           }
         ]
       },
@@ -1949,6 +3099,10 @@
         "types": [
           {
             "type": "bind_clause",
+            "named": true
+          },
+          {
+            "type": "fall_clause",
             "named": true
           },
           {
@@ -1964,7 +3118,19 @@
             "named": true
           },
           {
+            "type": "loan_clause",
+            "named": true
+          },
+          {
             "type": "mark_clause",
+            "named": true
+          },
+          {
+            "type": "need_clause",
+            "named": true
+          },
+          {
+            "type": "rest_clause",
             "named": true
           }
         ]
@@ -1976,6 +3142,10 @@
       "types": [
         {
           "type": "bind_clause",
+          "named": true
+        },
+        {
+          "type": "fall_clause",
           "named": true
         },
         {
@@ -1991,7 +3161,19 @@
           "named": true
         },
         {
+          "type": "loan_clause",
+          "named": true
+        },
+        {
           "type": "mark_clause",
+          "named": true
+        },
+        {
+          "type": "need_clause",
+          "named": true
+        },
+        {
+          "type": "rest_clause",
           "named": true
         }
       ]
@@ -2219,6 +3401,10 @@
           "named": true
         },
         {
+          "type": "fall_clause",
+          "named": true
+        },
+        {
           "type": "inline_clause",
           "named": true
         },
@@ -2231,7 +3417,429 @@
           "named": true
         },
         {
+          "type": "loan_clause",
+          "named": true
+        },
+        {
           "type": "mark_clause",
+          "named": true
+        },
+        {
+          "type": "need_clause",
+          "named": true
+        },
+        {
+          "type": "rest_clause",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "knit_clause",
+    "named": true,
+    "fields": {
+      "body": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "block",
+            "named": true
+          }
+        ]
+      }
+    },
+    "children": {
+      "multiple": true,
+      "required": true,
+      "types": [
+        {
+          "type": "bind_clause",
+          "named": true
+        },
+        {
+          "type": "boolean_literal",
+          "named": true
+        },
+        {
+          "type": "call_expression",
+          "named": true
+        },
+        {
+          "type": "fall_clause",
+          "named": true
+        },
+        {
+          "type": "grammar_literal",
+          "named": true
+        },
+        {
+          "type": "identifier",
+          "named": true
+        },
+        {
+          "type": "inline_clause",
+          "named": true
+        },
+        {
+          "type": "inline_expression",
+          "named": true
+        },
+        {
+          "type": "interpolated_identifier",
+          "named": true
+        },
+        {
+          "type": "interpolation",
+          "named": true
+        },
+        {
+          "type": "like_clause",
+          "named": true
+        },
+        {
+          "type": "loan_clause",
+          "named": true
+        },
+        {
+          "type": "mark_clause",
+          "named": true
+        },
+        {
+          "type": "math_literal",
+          "named": true
+        },
+        {
+          "type": "member_expression",
+          "named": true
+        },
+        {
+          "type": "need_clause",
+          "named": true
+        },
+        {
+          "type": "number_literal",
+          "named": true
+        },
+        {
+          "type": "parenthesized_expression",
+          "named": true
+        },
+        {
+          "type": "path_expression",
+          "named": true
+        },
+        {
+          "type": "rest_clause",
+          "named": true
+        },
+        {
+          "type": "rune_literal",
+          "named": true
+        },
+        {
+          "type": "text_literal",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "lace_declaration",
+    "named": true,
+    "fields": {
+      "body": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "block",
+            "named": true
+          }
+        ]
+      },
+      "name": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "call_expression",
+            "named": true
+          },
+          {
+            "type": "identifier",
+            "named": true
+          },
+          {
+            "type": "interpolated_identifier",
+            "named": true
+          },
+          {
+            "type": "interpolation",
+            "named": true
+          }
+        ]
+      }
+    },
+    "children": {
+      "multiple": true,
+      "required": false,
+      "types": [
+        {
+          "type": "bind_clause",
+          "named": true
+        },
+        {
+          "type": "fall_clause",
+          "named": true
+        },
+        {
+          "type": "inline_clause",
+          "named": true
+        },
+        {
+          "type": "inline_expression",
+          "named": true
+        },
+        {
+          "type": "like_clause",
+          "named": true
+        },
+        {
+          "type": "loan_clause",
+          "named": true
+        },
+        {
+          "type": "mark_clause",
+          "named": true
+        },
+        {
+          "type": "need_clause",
+          "named": true
+        },
+        {
+          "type": "rest_clause",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "land_clause",
+    "named": true,
+    "fields": {
+      "body": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "block",
+            "named": true
+          }
+        ]
+      }
+    },
+    "children": {
+      "multiple": true,
+      "required": false,
+      "types": [
+        {
+          "type": "bind_clause",
+          "named": true
+        },
+        {
+          "type": "boolean_literal",
+          "named": true
+        },
+        {
+          "type": "call_expression",
+          "named": true
+        },
+        {
+          "type": "fall_clause",
+          "named": true
+        },
+        {
+          "type": "grammar_literal",
+          "named": true
+        },
+        {
+          "type": "identifier",
+          "named": true
+        },
+        {
+          "type": "inline_clause",
+          "named": true
+        },
+        {
+          "type": "inline_expression",
+          "named": true
+        },
+        {
+          "type": "interpolated_identifier",
+          "named": true
+        },
+        {
+          "type": "interpolation",
+          "named": true
+        },
+        {
+          "type": "like_clause",
+          "named": true
+        },
+        {
+          "type": "loan_clause",
+          "named": true
+        },
+        {
+          "type": "mark_clause",
+          "named": true
+        },
+        {
+          "type": "math_literal",
+          "named": true
+        },
+        {
+          "type": "member_expression",
+          "named": true
+        },
+        {
+          "type": "need_clause",
+          "named": true
+        },
+        {
+          "type": "number_literal",
+          "named": true
+        },
+        {
+          "type": "parenthesized_expression",
+          "named": true
+        },
+        {
+          "type": "path_expression",
+          "named": true
+        },
+        {
+          "type": "rest_clause",
+          "named": true
+        },
+        {
+          "type": "rune_literal",
+          "named": true
+        },
+        {
+          "type": "text_literal",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "lead_clause",
+    "named": true,
+    "fields": {
+      "body": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "block",
+            "named": true
+          }
+        ]
+      }
+    },
+    "children": {
+      "multiple": true,
+      "required": false,
+      "types": [
+        {
+          "type": "bind_clause",
+          "named": true
+        },
+        {
+          "type": "boolean_literal",
+          "named": true
+        },
+        {
+          "type": "call_expression",
+          "named": true
+        },
+        {
+          "type": "fall_clause",
+          "named": true
+        },
+        {
+          "type": "grammar_literal",
+          "named": true
+        },
+        {
+          "type": "identifier",
+          "named": true
+        },
+        {
+          "type": "inline_clause",
+          "named": true
+        },
+        {
+          "type": "inline_expression",
+          "named": true
+        },
+        {
+          "type": "interpolated_identifier",
+          "named": true
+        },
+        {
+          "type": "interpolation",
+          "named": true
+        },
+        {
+          "type": "like_clause",
+          "named": true
+        },
+        {
+          "type": "loan_clause",
+          "named": true
+        },
+        {
+          "type": "mark_clause",
+          "named": true
+        },
+        {
+          "type": "math_literal",
+          "named": true
+        },
+        {
+          "type": "member_expression",
+          "named": true
+        },
+        {
+          "type": "need_clause",
+          "named": true
+        },
+        {
+          "type": "number_literal",
+          "named": true
+        },
+        {
+          "type": "parenthesized_expression",
+          "named": true
+        },
+        {
+          "type": "path_expression",
+          "named": true
+        },
+        {
+          "type": "rest_clause",
+          "named": true
+        },
+        {
+          "type": "rune_literal",
+          "named": true
+        },
+        {
+          "type": "text_literal",
           "named": true
         }
       ]
@@ -2253,7 +3861,7 @@
       },
       "type": {
         "multiple": false,
-        "required": true,
+        "required": false,
         "types": [
           {
             "type": "boolean_literal",
@@ -2327,6 +3935,10 @@
           "named": true
         },
         {
+          "type": "fall_clause",
+          "named": true
+        },
+        {
           "type": "grammar_literal",
           "named": true
         },
@@ -2355,6 +3967,10 @@
           "named": true
         },
         {
+          "type": "loan_clause",
+          "named": true
+        },
+        {
           "type": "mark_clause",
           "named": true
         },
@@ -2367,6 +3983,10 @@
           "named": true
         },
         {
+          "type": "need_clause",
+          "named": true
+        },
+        {
           "type": "number_literal",
           "named": true
         },
@@ -2376,6 +3996,10 @@
         },
         {
           "type": "path_expression",
+          "named": true
+        },
+        {
+          "type": "rest_clause",
           "named": true
         },
         {
@@ -2405,7 +4029,7 @@
       },
       "name": {
         "multiple": false,
-        "required": true,
+        "required": false,
         "types": [
           {
             "type": "identifier",
@@ -2435,6 +4059,10 @@
           "named": true
         },
         {
+          "type": "fall_clause",
+          "named": true
+        },
+        {
           "type": "inline_clause",
           "named": true
         },
@@ -2447,7 +4075,19 @@
           "named": true
         },
         {
+          "type": "loan_clause",
+          "named": true
+        },
+        {
           "type": "mark_clause",
+          "named": true
+        },
+        {
+          "type": "need_clause",
+          "named": true
+        },
+        {
+          "type": "rest_clause",
           "named": true
         }
       ]
@@ -2503,6 +4143,10 @@
           "named": true
         },
         {
+          "type": "fall_clause",
+          "named": true
+        },
+        {
           "type": "inline_clause",
           "named": true
         },
@@ -2515,7 +4159,129 @@
           "named": true
         },
         {
+          "type": "loan_clause",
+          "named": true
+        },
+        {
           "type": "mark_clause",
+          "named": true
+        },
+        {
+          "type": "need_clause",
+          "named": true
+        },
+        {
+          "type": "rest_clause",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "loan_clause",
+    "named": true,
+    "fields": {
+      "body": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "block",
+            "named": true
+          }
+        ]
+      }
+    },
+    "children": {
+      "multiple": true,
+      "required": true,
+      "types": [
+        {
+          "type": "bind_clause",
+          "named": true
+        },
+        {
+          "type": "boolean_literal",
+          "named": true
+        },
+        {
+          "type": "call_expression",
+          "named": true
+        },
+        {
+          "type": "fall_clause",
+          "named": true
+        },
+        {
+          "type": "grammar_literal",
+          "named": true
+        },
+        {
+          "type": "identifier",
+          "named": true
+        },
+        {
+          "type": "inline_clause",
+          "named": true
+        },
+        {
+          "type": "inline_expression",
+          "named": true
+        },
+        {
+          "type": "interpolated_identifier",
+          "named": true
+        },
+        {
+          "type": "interpolation",
+          "named": true
+        },
+        {
+          "type": "like_clause",
+          "named": true
+        },
+        {
+          "type": "loan_clause",
+          "named": true
+        },
+        {
+          "type": "mark_clause",
+          "named": true
+        },
+        {
+          "type": "math_literal",
+          "named": true
+        },
+        {
+          "type": "member_expression",
+          "named": true
+        },
+        {
+          "type": "need_clause",
+          "named": true
+        },
+        {
+          "type": "number_literal",
+          "named": true
+        },
+        {
+          "type": "parenthesized_expression",
+          "named": true
+        },
+        {
+          "type": "path_expression",
+          "named": true
+        },
+        {
+          "type": "rest_clause",
+          "named": true
+        },
+        {
+          "type": "rune_literal",
+          "named": true
+        },
+        {
+          "type": "text_literal",
           "named": true
         }
       ]
@@ -2563,6 +4329,10 @@
           "named": true
         },
         {
+          "type": "fall_clause",
+          "named": true
+        },
+        {
           "type": "inline_clause",
           "named": true
         },
@@ -2575,7 +4345,19 @@
           "named": true
         },
         {
+          "type": "loan_clause",
+          "named": true
+        },
+        {
           "type": "mark_clause",
+          "named": true
+        },
+        {
+          "type": "need_clause",
+          "named": true
+        },
+        {
+          "type": "rest_clause",
           "named": true
         }
       ]
@@ -2613,6 +4395,10 @@
           "named": true
         },
         {
+          "type": "fall_clause",
+          "named": true
+        },
+        {
           "type": "grammar_literal",
           "named": true
         },
@@ -2641,6 +4427,10 @@
           "named": true
         },
         {
+          "type": "loan_clause",
+          "named": true
+        },
+        {
           "type": "mark_clause",
           "named": true
         },
@@ -2653,6 +4443,10 @@
           "named": true
         },
         {
+          "type": "need_clause",
+          "named": true
+        },
+        {
           "type": "number_literal",
           "named": true
         },
@@ -2662,6 +4456,10 @@
         },
         {
           "type": "path_expression",
+          "named": true
+        },
+        {
+          "type": "rest_clause",
           "named": true
         },
         {
@@ -2694,6 +4492,10 @@
         "required": true,
         "types": [
           {
+            "type": "boolean_literal",
+            "named": true
+          },
+          {
             "type": "identifier",
             "named": true
           },
@@ -2717,6 +4519,10 @@
           "named": true
         },
         {
+          "type": "fall_clause",
+          "named": true
+        },
+        {
           "type": "inline_clause",
           "named": true
         },
@@ -2729,7 +4535,19 @@
           "named": true
         },
         {
+          "type": "loan_clause",
+          "named": true
+        },
+        {
           "type": "mark_clause",
+          "named": true
+        },
+        {
+          "type": "need_clause",
+          "named": true
+        },
+        {
+          "type": "rest_clause",
           "named": true
         }
       ]
@@ -2848,6 +4666,10 @@
           {
             "type": "interpolation",
             "named": true
+          },
+          {
+            "type": "text_literal",
+            "named": true
           }
         ]
       }
@@ -2858,6 +4680,10 @@
       "types": [
         {
           "type": "bind_clause",
+          "named": true
+        },
+        {
+          "type": "fall_clause",
           "named": true
         },
         {
@@ -2873,7 +4699,19 @@
           "named": true
         },
         {
+          "type": "loan_clause",
+          "named": true
+        },
+        {
           "type": "mark_clause",
+          "named": true
+        },
+        {
+          "type": "need_clause",
+          "named": true
+        },
+        {
+          "type": "rest_clause",
           "named": true
         }
       ]
@@ -2881,6 +4719,196 @@
   },
   {
     "type": "mint_declaration",
+    "named": true,
+    "fields": {
+      "body": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "block",
+            "named": true
+          }
+        ]
+      },
+      "name": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "identifier",
+            "named": true
+          },
+          {
+            "type": "interpolated_identifier",
+            "named": true
+          },
+          {
+            "type": "interpolation",
+            "named": true
+          },
+          {
+            "type": "text_literal",
+            "named": true
+          }
+        ]
+      }
+    },
+    "children": {
+      "multiple": true,
+      "required": false,
+      "types": [
+        {
+          "type": "bind_clause",
+          "named": true
+        },
+        {
+          "type": "fall_clause",
+          "named": true
+        },
+        {
+          "type": "inline_clause",
+          "named": true
+        },
+        {
+          "type": "inline_expression",
+          "named": true
+        },
+        {
+          "type": "like_clause",
+          "named": true
+        },
+        {
+          "type": "loan_clause",
+          "named": true
+        },
+        {
+          "type": "mark_clause",
+          "named": true
+        },
+        {
+          "type": "need_clause",
+          "named": true
+        },
+        {
+          "type": "rest_clause",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "miss_statement",
+    "named": true,
+    "fields": {
+      "body": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "block",
+            "named": true
+          }
+        ]
+      }
+    },
+    "children": {
+      "multiple": true,
+      "required": false,
+      "types": [
+        {
+          "type": "bind_clause",
+          "named": true
+        },
+        {
+          "type": "boolean_literal",
+          "named": true
+        },
+        {
+          "type": "call_expression",
+          "named": true
+        },
+        {
+          "type": "fall_clause",
+          "named": true
+        },
+        {
+          "type": "grammar_literal",
+          "named": true
+        },
+        {
+          "type": "identifier",
+          "named": true
+        },
+        {
+          "type": "inline_clause",
+          "named": true
+        },
+        {
+          "type": "inline_expression",
+          "named": true
+        },
+        {
+          "type": "interpolated_identifier",
+          "named": true
+        },
+        {
+          "type": "interpolation",
+          "named": true
+        },
+        {
+          "type": "like_clause",
+          "named": true
+        },
+        {
+          "type": "loan_clause",
+          "named": true
+        },
+        {
+          "type": "mark_clause",
+          "named": true
+        },
+        {
+          "type": "math_literal",
+          "named": true
+        },
+        {
+          "type": "member_expression",
+          "named": true
+        },
+        {
+          "type": "need_clause",
+          "named": true
+        },
+        {
+          "type": "number_literal",
+          "named": true
+        },
+        {
+          "type": "parenthesized_expression",
+          "named": true
+        },
+        {
+          "type": "path_expression",
+          "named": true
+        },
+        {
+          "type": "rest_clause",
+          "named": true
+        },
+        {
+          "type": "rune_literal",
+          "named": true
+        },
+        {
+          "type": "text_literal",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "mold_declaration",
     "named": true,
     "fields": {
       "body": {
@@ -2921,6 +4949,10 @@
           "named": true
         },
         {
+          "type": "fall_clause",
+          "named": true
+        },
+        {
           "type": "inline_clause",
           "named": true
         },
@@ -2933,14 +4965,26 @@
           "named": true
         },
         {
+          "type": "loan_clause",
+          "named": true
+        },
+        {
           "type": "mark_clause",
+          "named": true
+        },
+        {
+          "type": "need_clause",
+          "named": true
+        },
+        {
+          "type": "rest_clause",
           "named": true
         }
       ]
     }
   },
   {
-    "type": "miss_statement",
+    "type": "must_clause",
     "named": true,
     "fields": {
       "body": {
@@ -2971,6 +5015,10 @@
           "named": true
         },
         {
+          "type": "fall_clause",
+          "named": true
+        },
+        {
           "type": "grammar_literal",
           "named": true
         },
@@ -2999,6 +5047,10 @@
           "named": true
         },
         {
+          "type": "loan_clause",
+          "named": true
+        },
+        {
           "type": "mark_clause",
           "named": true
         },
@@ -3008,6 +5060,10 @@
         },
         {
           "type": "member_expression",
+          "named": true
+        },
+        {
+          "type": "need_clause",
           "named": true
         },
         {
@@ -3023,6 +5079,10 @@
           "named": true
         },
         {
+          "type": "rest_clause",
+          "named": true
+        },
+        {
           "type": "rune_literal",
           "named": true
         },
@@ -3034,7 +5094,7 @@
     }
   },
   {
-    "type": "must_clause",
+    "type": "need_clause",
     "named": true,
     "fields": {
       "body": {
@@ -3065,6 +5125,10 @@
           "named": true
         },
         {
+          "type": "fall_clause",
+          "named": true
+        },
+        {
           "type": "grammar_literal",
           "named": true
         },
@@ -3093,6 +5157,10 @@
           "named": true
         },
         {
+          "type": "loan_clause",
+          "named": true
+        },
+        {
           "type": "mark_clause",
           "named": true
         },
@@ -3105,6 +5173,10 @@
           "named": true
         },
         {
+          "type": "need_clause",
+          "named": true
+        },
+        {
           "type": "number_literal",
           "named": true
         },
@@ -3114,6 +5186,10 @@
         },
         {
           "type": "path_expression",
+          "named": true
+        },
+        {
+          "type": "rest_clause",
           "named": true
         },
         {
@@ -3230,6 +5306,284 @@
     }
   },
   {
+    "type": "rest_clause",
+    "named": true,
+    "fields": {
+      "body": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "block",
+            "named": true
+          }
+        ]
+      },
+      "value": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "boolean_literal",
+            "named": true
+          },
+          {
+            "type": "call_expression",
+            "named": true
+          },
+          {
+            "type": "grammar_literal",
+            "named": true
+          },
+          {
+            "type": "identifier",
+            "named": true
+          },
+          {
+            "type": "interpolated_identifier",
+            "named": true
+          },
+          {
+            "type": "interpolation",
+            "named": true
+          },
+          {
+            "type": "math_literal",
+            "named": true
+          },
+          {
+            "type": "member_expression",
+            "named": true
+          },
+          {
+            "type": "number_literal",
+            "named": true
+          },
+          {
+            "type": "parenthesized_expression",
+            "named": true
+          },
+          {
+            "type": "path_expression",
+            "named": true
+          },
+          {
+            "type": "rune_literal",
+            "named": true
+          },
+          {
+            "type": "text_literal",
+            "named": true
+          }
+        ]
+      }
+    },
+    "children": {
+      "multiple": true,
+      "required": false,
+      "types": [
+        {
+          "type": "bind_clause",
+          "named": true
+        },
+        {
+          "type": "boolean_literal",
+          "named": true
+        },
+        {
+          "type": "call_expression",
+          "named": true
+        },
+        {
+          "type": "fall_clause",
+          "named": true
+        },
+        {
+          "type": "grammar_literal",
+          "named": true
+        },
+        {
+          "type": "identifier",
+          "named": true
+        },
+        {
+          "type": "inline_clause",
+          "named": true
+        },
+        {
+          "type": "inline_expression",
+          "named": true
+        },
+        {
+          "type": "interpolated_identifier",
+          "named": true
+        },
+        {
+          "type": "interpolation",
+          "named": true
+        },
+        {
+          "type": "like_clause",
+          "named": true
+        },
+        {
+          "type": "loan_clause",
+          "named": true
+        },
+        {
+          "type": "mark_clause",
+          "named": true
+        },
+        {
+          "type": "math_literal",
+          "named": true
+        },
+        {
+          "type": "member_expression",
+          "named": true
+        },
+        {
+          "type": "need_clause",
+          "named": true
+        },
+        {
+          "type": "number_literal",
+          "named": true
+        },
+        {
+          "type": "parenthesized_expression",
+          "named": true
+        },
+        {
+          "type": "path_expression",
+          "named": true
+        },
+        {
+          "type": "rest_clause",
+          "named": true
+        },
+        {
+          "type": "rune_literal",
+          "named": true
+        },
+        {
+          "type": "text_literal",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "risk_statement",
+    "named": true,
+    "fields": {
+      "body": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "block",
+            "named": true
+          }
+        ]
+      }
+    },
+    "children": {
+      "multiple": true,
+      "required": false,
+      "types": [
+        {
+          "type": "bind_clause",
+          "named": true
+        },
+        {
+          "type": "boolean_literal",
+          "named": true
+        },
+        {
+          "type": "call_expression",
+          "named": true
+        },
+        {
+          "type": "fall_clause",
+          "named": true
+        },
+        {
+          "type": "grammar_literal",
+          "named": true
+        },
+        {
+          "type": "identifier",
+          "named": true
+        },
+        {
+          "type": "inline_clause",
+          "named": true
+        },
+        {
+          "type": "inline_expression",
+          "named": true
+        },
+        {
+          "type": "interpolated_identifier",
+          "named": true
+        },
+        {
+          "type": "interpolation",
+          "named": true
+        },
+        {
+          "type": "like_clause",
+          "named": true
+        },
+        {
+          "type": "loan_clause",
+          "named": true
+        },
+        {
+          "type": "mark_clause",
+          "named": true
+        },
+        {
+          "type": "math_literal",
+          "named": true
+        },
+        {
+          "type": "member_expression",
+          "named": true
+        },
+        {
+          "type": "need_clause",
+          "named": true
+        },
+        {
+          "type": "number_literal",
+          "named": true
+        },
+        {
+          "type": "parenthesized_expression",
+          "named": true
+        },
+        {
+          "type": "path_expression",
+          "named": true
+        },
+        {
+          "type": "rest_clause",
+          "named": true
+        },
+        {
+          "type": "rune_literal",
+          "named": true
+        },
+        {
+          "type": "text_literal",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
     "type": "rule_declaration",
     "named": true,
     "fields": {
@@ -3279,6 +5633,10 @@
           "named": true
         },
         {
+          "type": "fall_clause",
+          "named": true
+        },
+        {
           "type": "inline_clause",
           "named": true
         },
@@ -3291,7 +5649,19 @@
           "named": true
         },
         {
+          "type": "loan_clause",
+          "named": true
+        },
+        {
           "type": "mark_clause",
+          "named": true
+        },
+        {
+          "type": "need_clause",
+          "named": true
+        },
+        {
+          "type": "rest_clause",
           "named": true
         }
       ]
@@ -3343,6 +5713,10 @@
           "named": true
         },
         {
+          "type": "fall_clause",
+          "named": true
+        },
+        {
           "type": "inline_clause",
           "named": true
         },
@@ -3355,7 +5729,19 @@
           "named": true
         },
         {
+          "type": "loan_clause",
+          "named": true
+        },
+        {
           "type": "mark_clause",
+          "named": true
+        },
+        {
+          "type": "need_clause",
+          "named": true
+        },
+        {
+          "type": "rest_clause",
           "named": true
         }
       ]
@@ -3410,6 +5796,10 @@
             "named": true
           },
           {
+            "type": "fall_clause",
+            "named": true
+          },
+          {
             "type": "inline_clause",
             "named": true
           },
@@ -3422,7 +5812,19 @@
             "named": true
           },
           {
+            "type": "loan_clause",
+            "named": true
+          },
+          {
             "type": "mark_clause",
+            "named": true
+          },
+          {
+            "type": "need_clause",
+            "named": true
+          },
+          {
+            "type": "rest_clause",
             "named": true
           }
         ]
@@ -3434,6 +5836,10 @@
       "types": [
         {
           "type": "bind_clause",
+          "named": true
+        },
+        {
+          "type": "fall_clause",
           "named": true
         },
         {
@@ -3449,7 +5855,205 @@
           "named": true
         },
         {
+          "type": "loan_clause",
+          "named": true
+        },
+        {
           "type": "mark_clause",
+          "named": true
+        },
+        {
+          "type": "need_clause",
+          "named": true
+        },
+        {
+          "type": "rest_clause",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "seat_clause",
+    "named": true,
+    "fields": {
+      "body": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "block",
+            "named": true
+          }
+        ]
+      },
+      "name": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "identifier",
+            "named": true
+          },
+          {
+            "type": "interpolated_identifier",
+            "named": true
+          },
+          {
+            "type": "interpolation",
+            "named": true
+          }
+        ]
+      }
+    },
+    "children": {
+      "multiple": true,
+      "required": false,
+      "types": [
+        {
+          "type": "bind_clause",
+          "named": true
+        },
+        {
+          "type": "fall_clause",
+          "named": true
+        },
+        {
+          "type": "inline_clause",
+          "named": true
+        },
+        {
+          "type": "inline_expression",
+          "named": true
+        },
+        {
+          "type": "like_clause",
+          "named": true
+        },
+        {
+          "type": "loan_clause",
+          "named": true
+        },
+        {
+          "type": "mark_clause",
+          "named": true
+        },
+        {
+          "type": "need_clause",
+          "named": true
+        },
+        {
+          "type": "rest_clause",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "show_statement",
+    "named": true,
+    "fields": {
+      "body": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "block",
+            "named": true
+          }
+        ]
+      }
+    },
+    "children": {
+      "multiple": true,
+      "required": false,
+      "types": [
+        {
+          "type": "bind_clause",
+          "named": true
+        },
+        {
+          "type": "boolean_literal",
+          "named": true
+        },
+        {
+          "type": "call_expression",
+          "named": true
+        },
+        {
+          "type": "fall_clause",
+          "named": true
+        },
+        {
+          "type": "grammar_literal",
+          "named": true
+        },
+        {
+          "type": "identifier",
+          "named": true
+        },
+        {
+          "type": "inline_clause",
+          "named": true
+        },
+        {
+          "type": "inline_expression",
+          "named": true
+        },
+        {
+          "type": "interpolated_identifier",
+          "named": true
+        },
+        {
+          "type": "interpolation",
+          "named": true
+        },
+        {
+          "type": "like_clause",
+          "named": true
+        },
+        {
+          "type": "loan_clause",
+          "named": true
+        },
+        {
+          "type": "mark_clause",
+          "named": true
+        },
+        {
+          "type": "math_literal",
+          "named": true
+        },
+        {
+          "type": "member_expression",
+          "named": true
+        },
+        {
+          "type": "need_clause",
+          "named": true
+        },
+        {
+          "type": "number_literal",
+          "named": true
+        },
+        {
+          "type": "parenthesized_expression",
+          "named": true
+        },
+        {
+          "type": "path_expression",
+          "named": true
+        },
+        {
+          "type": "rest_clause",
+          "named": true
+        },
+        {
+          "type": "rune_literal",
+          "named": true
+        },
+        {
+          "type": "text_literal",
           "named": true
         }
       ]
@@ -3487,6 +6091,10 @@
           "named": true
         },
         {
+          "type": "fall_clause",
+          "named": true
+        },
+        {
           "type": "grammar_literal",
           "named": true
         },
@@ -3515,6 +6123,10 @@
           "named": true
         },
         {
+          "type": "loan_clause",
+          "named": true
+        },
+        {
           "type": "mark_clause",
           "named": true
         },
@@ -3527,6 +6139,10 @@
           "named": true
         },
         {
+          "type": "need_clause",
+          "named": true
+        },
+        {
           "type": "number_literal",
           "named": true
         },
@@ -3536,6 +6152,10 @@
         },
         {
           "type": "path_expression",
+          "named": true
+        },
+        {
+          "type": "rest_clause",
           "named": true
         },
         {
@@ -3598,7 +6218,23 @@
           "named": true
         },
         {
+          "type": "fall_clause",
+          "named": true
+        },
+        {
           "type": "find_statement",
+          "named": true
+        },
+        {
+          "type": "firm_statement",
+          "named": true
+        },
+        {
+          "type": "flex_statement",
+          "named": true
+        },
+        {
+          "type": "flow_declaration",
           "named": true
         },
         {
@@ -3642,6 +6278,22 @@
           "named": true
         },
         {
+          "type": "knit_clause",
+          "named": true
+        },
+        {
+          "type": "lace_declaration",
+          "named": true
+        },
+        {
+          "type": "land_clause",
+          "named": true
+        },
+        {
+          "type": "lead_clause",
+          "named": true
+        },
+        {
           "type": "like_clause",
           "named": true
         },
@@ -3651,6 +6303,10 @@
         },
         {
           "type": "load_statement",
+          "named": true
+        },
+        {
+          "type": "loan_clause",
           "named": true
         },
         {
@@ -3678,7 +6334,23 @@
           "named": true
         },
         {
+          "type": "mold_declaration",
+          "named": true
+        },
+        {
           "type": "must_clause",
+          "named": true
+        },
+        {
+          "type": "need_clause",
+          "named": true
+        },
+        {
+          "type": "rest_clause",
+          "named": true
+        },
+        {
+          "type": "risk_statement",
           "named": true
         },
         {
@@ -3694,11 +6366,23 @@
           "named": true
         },
         {
+          "type": "seat_clause",
+          "named": true
+        },
+        {
+          "type": "show_statement",
+          "named": true
+        },
+        {
           "type": "sift_statement",
           "named": true
         },
         {
           "type": "statement",
+          "named": true
+        },
+        {
+          "type": "step_statement",
           "named": true
         },
         {
@@ -3715,6 +6399,14 @@
         },
         {
           "type": "test_declaration",
+          "named": true
+        },
+        {
+          "type": "tone_declaration",
+          "named": true
+        },
+        {
+          "type": "tool_statement",
           "named": true
         },
         {
@@ -3739,6 +6431,10 @@
         },
         {
           "type": "wear_declaration",
+          "named": true
+        },
+        {
+          "type": "work_declaration",
           "named": true
         }
       ]
@@ -3834,6 +6530,10 @@
           "named": true
         },
         {
+          "type": "fall_clause",
+          "named": true
+        },
+        {
           "type": "grammar_literal",
           "named": true
         },
@@ -3862,6 +6562,10 @@
           "named": true
         },
         {
+          "type": "loan_clause",
+          "named": true
+        },
+        {
           "type": "mark_clause",
           "named": true
         },
@@ -3874,6 +6578,10 @@
           "named": true
         },
         {
+          "type": "need_clause",
+          "named": true
+        },
+        {
           "type": "number_literal",
           "named": true
         },
@@ -3883,6 +6591,120 @@
         },
         {
           "type": "path_expression",
+          "named": true
+        },
+        {
+          "type": "rest_clause",
+          "named": true
+        },
+        {
+          "type": "rune_literal",
+          "named": true
+        },
+        {
+          "type": "text_literal",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "step_statement",
+    "named": true,
+    "fields": {
+      "body": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "block",
+            "named": true
+          }
+        ]
+      }
+    },
+    "children": {
+      "multiple": true,
+      "required": false,
+      "types": [
+        {
+          "type": "bind_clause",
+          "named": true
+        },
+        {
+          "type": "boolean_literal",
+          "named": true
+        },
+        {
+          "type": "call_expression",
+          "named": true
+        },
+        {
+          "type": "fall_clause",
+          "named": true
+        },
+        {
+          "type": "grammar_literal",
+          "named": true
+        },
+        {
+          "type": "identifier",
+          "named": true
+        },
+        {
+          "type": "inline_clause",
+          "named": true
+        },
+        {
+          "type": "inline_expression",
+          "named": true
+        },
+        {
+          "type": "interpolated_identifier",
+          "named": true
+        },
+        {
+          "type": "interpolation",
+          "named": true
+        },
+        {
+          "type": "like_clause",
+          "named": true
+        },
+        {
+          "type": "loan_clause",
+          "named": true
+        },
+        {
+          "type": "mark_clause",
+          "named": true
+        },
+        {
+          "type": "math_literal",
+          "named": true
+        },
+        {
+          "type": "member_expression",
+          "named": true
+        },
+        {
+          "type": "need_clause",
+          "named": true
+        },
+        {
+          "type": "number_literal",
+          "named": true
+        },
+        {
+          "type": "parenthesized_expression",
+          "named": true
+        },
+        {
+          "type": "path_expression",
+          "named": true
+        },
+        {
+          "type": "rest_clause",
           "named": true
         },
         {
@@ -3915,6 +6737,18 @@
         "required": true,
         "types": [
           {
+            "type": "boolean_literal",
+            "named": true
+          },
+          {
+            "type": "call_expression",
+            "named": true
+          },
+          {
+            "type": "grammar_literal",
+            "named": true
+          },
+          {
             "type": "identifier",
             "named": true
           },
@@ -3924,6 +6758,34 @@
           },
           {
             "type": "interpolation",
+            "named": true
+          },
+          {
+            "type": "math_literal",
+            "named": true
+          },
+          {
+            "type": "member_expression",
+            "named": true
+          },
+          {
+            "type": "number_literal",
+            "named": true
+          },
+          {
+            "type": "parenthesized_expression",
+            "named": true
+          },
+          {
+            "type": "path_expression",
+            "named": true
+          },
+          {
+            "type": "rune_literal",
+            "named": true
+          },
+          {
+            "type": "text_literal",
             "named": true
           }
         ]
@@ -3938,6 +6800,26 @@
           "named": true
         },
         {
+          "type": "boolean_literal",
+          "named": true
+        },
+        {
+          "type": "call_expression",
+          "named": true
+        },
+        {
+          "type": "fall_clause",
+          "named": true
+        },
+        {
+          "type": "grammar_literal",
+          "named": true
+        },
+        {
+          "type": "identifier",
+          "named": true
+        },
+        {
           "type": "inline_clause",
           "named": true
         },
@@ -3946,11 +6828,59 @@
           "named": true
         },
         {
+          "type": "interpolated_identifier",
+          "named": true
+        },
+        {
+          "type": "interpolation",
+          "named": true
+        },
+        {
           "type": "like_clause",
           "named": true
         },
         {
+          "type": "loan_clause",
+          "named": true
+        },
+        {
           "type": "mark_clause",
+          "named": true
+        },
+        {
+          "type": "math_literal",
+          "named": true
+        },
+        {
+          "type": "member_expression",
+          "named": true
+        },
+        {
+          "type": "need_clause",
+          "named": true
+        },
+        {
+          "type": "number_literal",
+          "named": true
+        },
+        {
+          "type": "parenthesized_expression",
+          "named": true
+        },
+        {
+          "type": "path_expression",
+          "named": true
+        },
+        {
+          "type": "rest_clause",
+          "named": true
+        },
+        {
+          "type": "rune_literal",
+          "named": true
+        },
+        {
+          "type": "text_literal",
           "named": true
         }
       ]
@@ -4010,6 +6940,10 @@
           "named": true
         },
         {
+          "type": "fall_clause",
+          "named": true
+        },
+        {
           "type": "inline_clause",
           "named": true
         },
@@ -4022,7 +6956,19 @@
           "named": true
         },
         {
+          "type": "loan_clause",
+          "named": true
+        },
+        {
           "type": "mark_clause",
+          "named": true
+        },
+        {
+          "type": "need_clause",
+          "named": true
+        },
+        {
+          "type": "rest_clause",
           "named": true
         }
       ]
@@ -4057,6 +7003,10 @@
           {
             "type": "interpolation",
             "named": true
+          },
+          {
+            "type": "path_expression",
+            "named": true
           }
         ]
       }
@@ -4067,6 +7017,10 @@
       "types": [
         {
           "type": "bind_clause",
+          "named": true
+        },
+        {
+          "type": "fall_clause",
           "named": true
         },
         {
@@ -4082,7 +7036,19 @@
           "named": true
         },
         {
+          "type": "loan_clause",
+          "named": true
+        },
+        {
           "type": "mark_clause",
+          "named": true
+        },
+        {
+          "type": "need_clause",
+          "named": true
+        },
+        {
+          "type": "rest_clause",
           "named": true
         }
       ]
@@ -4107,6 +7073,14 @@
         "required": true,
         "types": [
           {
+            "type": "boolean_literal",
+            "named": true
+          },
+          {
+            "type": "call_expression",
+            "named": true
+          },
+          {
             "type": "grammar_literal",
             "named": true
           },
@@ -4123,7 +7097,27 @@
             "named": true
           },
           {
+            "type": "math_literal",
+            "named": true
+          },
+          {
+            "type": "member_expression",
+            "named": true
+          },
+          {
+            "type": "number_literal",
+            "named": true
+          },
+          {
+            "type": "parenthesized_expression",
+            "named": true
+          },
+          {
             "type": "path_expression",
+            "named": true
+          },
+          {
+            "type": "rune_literal",
             "named": true
           },
           {
@@ -4142,6 +7136,26 @@
           "named": true
         },
         {
+          "type": "boolean_literal",
+          "named": true
+        },
+        {
+          "type": "call_expression",
+          "named": true
+        },
+        {
+          "type": "fall_clause",
+          "named": true
+        },
+        {
+          "type": "grammar_literal",
+          "named": true
+        },
+        {
+          "type": "identifier",
+          "named": true
+        },
+        {
           "type": "inline_clause",
           "named": true
         },
@@ -4150,11 +7164,59 @@
           "named": true
         },
         {
+          "type": "interpolated_identifier",
+          "named": true
+        },
+        {
+          "type": "interpolation",
+          "named": true
+        },
+        {
           "type": "like_clause",
           "named": true
         },
         {
+          "type": "loan_clause",
+          "named": true
+        },
+        {
           "type": "mark_clause",
+          "named": true
+        },
+        {
+          "type": "math_literal",
+          "named": true
+        },
+        {
+          "type": "member_expression",
+          "named": true
+        },
+        {
+          "type": "need_clause",
+          "named": true
+        },
+        {
+          "type": "number_literal",
+          "named": true
+        },
+        {
+          "type": "parenthesized_expression",
+          "named": true
+        },
+        {
+          "type": "path_expression",
+          "named": true
+        },
+        {
+          "type": "rest_clause",
+          "named": true
+        },
+        {
+          "type": "rune_literal",
+          "named": true
+        },
+        {
+          "type": "text_literal",
           "named": true
         }
       ]
@@ -4178,6 +7240,192 @@
         },
         {
           "type": "text_content",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "tone_declaration",
+    "named": true,
+    "fields": {
+      "body": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "block",
+            "named": true
+          }
+        ]
+      },
+      "name": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "identifier",
+            "named": true
+          },
+          {
+            "type": "interpolated_identifier",
+            "named": true
+          },
+          {
+            "type": "interpolation",
+            "named": true
+          }
+        ]
+      }
+    },
+    "children": {
+      "multiple": true,
+      "required": false,
+      "types": [
+        {
+          "type": "bind_clause",
+          "named": true
+        },
+        {
+          "type": "fall_clause",
+          "named": true
+        },
+        {
+          "type": "inline_clause",
+          "named": true
+        },
+        {
+          "type": "inline_expression",
+          "named": true
+        },
+        {
+          "type": "like_clause",
+          "named": true
+        },
+        {
+          "type": "loan_clause",
+          "named": true
+        },
+        {
+          "type": "mark_clause",
+          "named": true
+        },
+        {
+          "type": "need_clause",
+          "named": true
+        },
+        {
+          "type": "rest_clause",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "tool_statement",
+    "named": true,
+    "fields": {
+      "body": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "block",
+            "named": true
+          }
+        ]
+      }
+    },
+    "children": {
+      "multiple": true,
+      "required": false,
+      "types": [
+        {
+          "type": "bind_clause",
+          "named": true
+        },
+        {
+          "type": "boolean_literal",
+          "named": true
+        },
+        {
+          "type": "call_expression",
+          "named": true
+        },
+        {
+          "type": "fall_clause",
+          "named": true
+        },
+        {
+          "type": "grammar_literal",
+          "named": true
+        },
+        {
+          "type": "identifier",
+          "named": true
+        },
+        {
+          "type": "inline_clause",
+          "named": true
+        },
+        {
+          "type": "inline_expression",
+          "named": true
+        },
+        {
+          "type": "interpolated_identifier",
+          "named": true
+        },
+        {
+          "type": "interpolation",
+          "named": true
+        },
+        {
+          "type": "like_clause",
+          "named": true
+        },
+        {
+          "type": "loan_clause",
+          "named": true
+        },
+        {
+          "type": "mark_clause",
+          "named": true
+        },
+        {
+          "type": "math_literal",
+          "named": true
+        },
+        {
+          "type": "member_expression",
+          "named": true
+        },
+        {
+          "type": "need_clause",
+          "named": true
+        },
+        {
+          "type": "number_literal",
+          "named": true
+        },
+        {
+          "type": "parenthesized_expression",
+          "named": true
+        },
+        {
+          "type": "path_expression",
+          "named": true
+        },
+        {
+          "type": "rest_clause",
+          "named": true
+        },
+        {
+          "type": "rune_literal",
+          "named": true
+        },
+        {
+          "type": "text_literal",
           "named": true
         }
       ]
@@ -4225,6 +7473,10 @@
           "named": true
         },
         {
+          "type": "fall_clause",
+          "named": true
+        },
+        {
           "type": "inline_clause",
           "named": true
         },
@@ -4237,7 +7489,19 @@
           "named": true
         },
         {
+          "type": "loan_clause",
+          "named": true
+        },
+        {
           "type": "mark_clause",
+          "named": true
+        },
+        {
+          "type": "need_clause",
+          "named": true
+        },
+        {
+          "type": "rest_clause",
           "named": true
         }
       ]
@@ -4272,6 +7536,14 @@
           {
             "type": "interpolation",
             "named": true
+          },
+          {
+            "type": "path_expression",
+            "named": true
+          },
+          {
+            "type": "text_literal",
+            "named": true
           }
         ]
       }
@@ -4282,6 +7554,10 @@
       "types": [
         {
           "type": "bind_clause",
+          "named": true
+        },
+        {
+          "type": "fall_clause",
           "named": true
         },
         {
@@ -4297,7 +7573,19 @@
           "named": true
         },
         {
+          "type": "loan_clause",
+          "named": true
+        },
+        {
           "type": "mark_clause",
+          "named": true
+        },
+        {
+          "type": "need_clause",
+          "named": true
+        },
+        {
+          "type": "rest_clause",
           "named": true
         }
       ]
@@ -4320,7 +7608,7 @@
     },
     "children": {
       "multiple": true,
-      "required": true,
+      "required": false,
       "types": [
         {
           "type": "bind_clause",
@@ -4332,6 +7620,10 @@
         },
         {
           "type": "call_expression",
+          "named": true
+        },
+        {
+          "type": "fall_clause",
           "named": true
         },
         {
@@ -4363,6 +7655,10 @@
           "named": true
         },
         {
+          "type": "loan_clause",
+          "named": true
+        },
+        {
           "type": "mark_clause",
           "named": true
         },
@@ -4375,6 +7671,10 @@
           "named": true
         },
         {
+          "type": "need_clause",
+          "named": true
+        },
+        {
           "type": "number_literal",
           "named": true
         },
@@ -4384,6 +7684,10 @@
         },
         {
           "type": "path_expression",
+          "named": true
+        },
+        {
+          "type": "rest_clause",
           "named": true
         },
         {
@@ -4414,7 +7718,7 @@
     },
     "children": {
       "multiple": true,
-      "required": true,
+      "required": false,
       "types": [
         {
           "type": "bind_clause",
@@ -4426,6 +7730,10 @@
         },
         {
           "type": "call_expression",
+          "named": true
+        },
+        {
+          "type": "fall_clause",
           "named": true
         },
         {
@@ -4457,6 +7765,10 @@
           "named": true
         },
         {
+          "type": "loan_clause",
+          "named": true
+        },
+        {
           "type": "mark_clause",
           "named": true
         },
@@ -4469,6 +7781,10 @@
           "named": true
         },
         {
+          "type": "need_clause",
+          "named": true
+        },
+        {
           "type": "number_literal",
           "named": true
         },
@@ -4478,6 +7794,10 @@
         },
         {
           "type": "path_expression",
+          "named": true
+        },
+        {
+          "type": "rest_clause",
           "named": true
         },
         {
@@ -4508,7 +7828,7 @@
     },
     "children": {
       "multiple": true,
-      "required": true,
+      "required": false,
       "types": [
         {
           "type": "bind_clause",
@@ -4520,6 +7840,10 @@
         },
         {
           "type": "call_expression",
+          "named": true
+        },
+        {
+          "type": "fall_clause",
           "named": true
         },
         {
@@ -4551,6 +7875,10 @@
           "named": true
         },
         {
+          "type": "loan_clause",
+          "named": true
+        },
+        {
           "type": "mark_clause",
           "named": true
         },
@@ -4563,6 +7891,10 @@
           "named": true
         },
         {
+          "type": "need_clause",
+          "named": true
+        },
+        {
           "type": "number_literal",
           "named": true
         },
@@ -4572,6 +7904,10 @@
         },
         {
           "type": "path_expression",
+          "named": true
+        },
+        {
+          "type": "rest_clause",
           "named": true
         },
         {
@@ -4627,6 +7963,10 @@
           "named": true
         },
         {
+          "type": "fall_clause",
+          "named": true
+        },
+        {
           "type": "inline_clause",
           "named": true
         },
@@ -4639,7 +7979,99 @@
           "named": true
         },
         {
+          "type": "loan_clause",
+          "named": true
+        },
+        {
           "type": "mark_clause",
+          "named": true
+        },
+        {
+          "type": "need_clause",
+          "named": true
+        },
+        {
+          "type": "rest_clause",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "work_declaration",
+    "named": true,
+    "fields": {
+      "body": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "block",
+            "named": true
+          }
+        ]
+      },
+      "name": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "identifier",
+            "named": true
+          },
+          {
+            "type": "interpolated_identifier",
+            "named": true
+          },
+          {
+            "type": "interpolation",
+            "named": true
+          },
+          {
+            "type": "path_expression",
+            "named": true
+          }
+        ]
+      }
+    },
+    "children": {
+      "multiple": true,
+      "required": false,
+      "types": [
+        {
+          "type": "bind_clause",
+          "named": true
+        },
+        {
+          "type": "fall_clause",
+          "named": true
+        },
+        {
+          "type": "inline_clause",
+          "named": true
+        },
+        {
+          "type": "inline_expression",
+          "named": true
+        },
+        {
+          "type": "like_clause",
+          "named": true
+        },
+        {
+          "type": "loan_clause",
+          "named": true
+        },
+        {
+          "type": "mark_clause",
+          "named": true
+        },
+        {
+          "type": "need_clause",
+          "named": true
+        },
+        {
+          "type": "rest_clause",
           "named": true
         }
       ]
@@ -4706,6 +8138,10 @@
     "named": false
   },
   {
+    "type": "_inline_math_content",
+    "named": true
+  },
+  {
     "type": "_inline_text_content",
     "named": true
   },
@@ -4750,11 +8186,19 @@
     "named": false
   },
   {
+    "type": "c",
+    "named": false
+  },
+  {
     "type": "case",
     "named": false
   },
   {
     "type": "code",
+    "named": false
+  },
+  {
+    "type": "command",
     "named": false
   },
   {
@@ -4786,11 +8230,31 @@
     "named": false
   },
   {
+    "type": "fall",
+    "named": false
+  },
+  {
     "type": "false",
     "named": false
   },
   {
+    "type": "fate",
+    "named": false
+  },
+  {
     "type": "find",
+    "named": false
+  },
+  {
+    "type": "firm",
+    "named": false
+  },
+  {
+    "type": "flex",
+    "named": false
+  },
+  {
+    "type": "flow",
     "named": false
   },
   {
@@ -4812,6 +8276,10 @@
   {
     "type": "glob_segment",
     "named": true
+  },
+  {
+    "type": "glsl",
+    "named": false
   },
   {
     "type": "graphql",
@@ -4854,7 +8322,31 @@
     "named": false
   },
   {
+    "type": "knit",
+    "named": false
+  },
+  {
     "type": "kotlin",
+    "named": false
+  },
+  {
+    "type": "lace",
+    "named": false
+  },
+  {
+    "type": "land",
+    "named": false
+  },
+  {
+    "type": "latex",
+    "named": false
+  },
+  {
+    "type": "lead",
+    "named": false
+  },
+  {
+    "type": "lean",
     "named": false
   },
   {
@@ -4866,7 +8358,15 @@
     "named": false
   },
   {
+    "type": "llvm",
+    "named": false
+  },
+  {
     "type": "load",
+    "named": false
+  },
+  {
+    "type": "loan",
     "named": false
   },
   {
@@ -4902,7 +8402,19 @@
     "named": false
   },
   {
+    "type": "mold",
+    "named": false
+  },
+  {
     "type": "must",
+    "named": false
+  },
+  {
+    "type": "ndjson",
+    "named": false
+  },
+  {
+    "type": "need",
     "named": false
   },
   {
@@ -4919,6 +8431,14 @@
   },
   {
     "type": "query",
+    "named": false
+  },
+  {
+    "type": "rest",
+    "named": false
+  },
+  {
+    "type": "risk",
     "named": false
   },
   {
@@ -4954,7 +8474,15 @@
     "named": false
   },
   {
+    "type": "seat",
+    "named": false
+  },
+  {
     "type": "shell",
+    "named": false
+  },
+  {
+    "type": "show",
     "named": false
   },
   {
@@ -4963,6 +8491,10 @@
   },
   {
     "type": "sql",
+    "named": false
+  },
+  {
+    "type": "step",
     "named": false
   },
   {
@@ -4982,6 +8514,10 @@
     "named": false
   },
   {
+    "type": "term",
+    "named": false
+  },
+  {
     "type": "test",
     "named": false
   },
@@ -4995,6 +8531,14 @@
   },
   {
     "type": "toml",
+    "named": false
+  },
+  {
+    "type": "tone",
+    "named": false
+  },
+  {
+    "type": "tool",
     "named": false
   },
   {
@@ -5026,7 +8570,19 @@
     "named": false
   },
   {
+    "type": "wat",
+    "named": false
+  },
+  {
     "type": "wear",
+    "named": false
+  },
+  {
+    "type": "wgsl",
+    "named": false
+  },
+  {
+    "type": "work",
     "named": false
   },
   {
